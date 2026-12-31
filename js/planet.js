@@ -1048,8 +1048,9 @@ const yieldFrame = () => skipLoader ? Promise.resolve() : new Promise(resolve =>
       targetEl.classList.add('is-arriving');
     }
 
-    // Refresh AOS & scroll-linked orbital UI after #home hides
+    // Refresh AOS, portfolio 3D canvas size & scroll-linked orbital UI after #home hides
     if (typeof AOS !== 'undefined' && AOS.refreshHard) AOS.refreshHard();
+    if (typeof window.__resizePortfolioPlanets === 'function') window.__resizePortfolioPlanets();
     window.dispatchEvent(new Event('scroll'));
     window.dispatchEvent(new Event('resize'));
   }

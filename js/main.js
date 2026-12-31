@@ -73,15 +73,20 @@
     dark = d;
     document.documentElement.classList.toggle('dark', d);
     const thumb = document.getElementById('togThumb');
-    if (thumb) {
-      thumb.textContent = d ? '🌙' : '☀️';
-      thumb.classList.toggle('on', d);
-    }
+    const thumbHero = document.getElementById('togThumbHero');
+    [thumb, thumbHero].forEach(el => {
+      if (!el) return;
+      el.textContent = d ? '🌙' : '☀️';
+      el.classList.toggle('on', d);
+    });
     const mobInner = document.getElementById('mob-inner');
     if (mobInner) mobInner.style.background = d ? 'rgba(15,23,42,.95)' : 'rgba(255,255,255,.95)';
     localStorage.setItem('theme', d ? 'dark' : 'light');
     if (typeof window.__updatePlanetTheme === 'function') window.__updatePlanetTheme(d);
     if (typeof window.__updateCosmicTheme === 'function') window.__updateCosmicTheme(d);
+    if (typeof window.__updatePortfolioPlanetsTheme === 'function') window.__updatePortfolioPlanetsTheme(d);
+    if (typeof window.__updateScrollPlanetTheme === 'function') window.__updateScrollPlanetTheme(d);
+    if (typeof window.__updateSkills3DTheme === 'function') window.__updateSkills3DTheme(d);
   }
   applyDark(dark);
   window.toggleDark = () => applyDark(!dark);
@@ -112,17 +117,19 @@
   const marqueeTrack = document.getElementById('skill-marquee-track');
   if (marqueeTrack) {
     const marqueeSkills = [
-      { name: 'Laravel', icon: 'fab fa-laravel', color: 'red' },
+      { name: 'Next.js', icon: 'fa-solid fa-n', color: 'slate' },
+      { name: 'Express.js', icon: 'fa-solid fa-server', color: 'emerald' },
       { name: 'React', icon: 'fab fa-react', color: 'cyan' },
+      { name: 'Laravel', icon: 'fab fa-laravel', color: 'red' },
       { name: 'Angular', icon: 'fab fa-angular', color: 'red' },
       { name: 'Tailwind CSS', icon: 'fa-solid fa-wind', color: 'sky' },
       { name: 'REST API', icon: 'fa-solid fa-plug', color: 'indigo' },
       { name: 'MySQL', icon: 'fa-solid fa-database', color: 'blue' },
       { name: 'PHP', icon: 'fab fa-php', color: 'violet' },
+      { name: 'JavaScript', icon: 'fab fa-js', color: 'yellow' },
       { name: 'Kotlin', icon: 'fa-solid fa-mobile-screen', color: 'purple' },
       { name: 'Git', icon: 'fab fa-git-alt', color: 'orange' },
       { name: 'CodeIgniter', icon: 'fa-solid fa-fire', color: 'red' },
-      { name: 'JavaScript', icon: 'fab fa-js', color: 'yellow' },
       { name: 'HTML & CSS', icon: 'fa-solid fa-code', color: 'pink' },
       { name: 'Linux', icon: 'fab fa-linux', color: 'emerald' },
       { name: 'Postman', icon: 'fa-solid fa-paper-plane', color: 'orange' },
@@ -130,19 +137,25 @@
       { name: 'Figma', icon: 'fab fa-figma', color: 'purple' },
       { name: 'Excel', icon: 'fa-solid fa-file-excel', color: 'emerald' },
       { name: 'Word', icon: 'fa-solid fa-file-word', color: 'blue' },
-      { name: 'PowerPoint', icon: 'fa-solid fa-file-powerpoint', color: 'orange' }
+      { name: 'PowerPoint', icon: 'fa-solid fa-file-powerpoint', color: 'orange' },
+      { name: 'IT Support', icon: 'fa-solid fa-screwdriver-wrench', color: 'sky' },
+      { name: 'Helpdesk IT', icon: 'fa-solid fa-headset', color: 'emerald' },
+      { name: 'Troubleshooting', icon: 'fa-solid fa-microchip', color: 'indigo' },
+      { name: 'Hardware & OS', icon: 'fa-solid fa-desktop', color: 'cyan' }
     ];
 
     let html = '';
     for (let loop = 0; loop < 2; loop++) {
-      marqueeSkills.forEach(s => {
+      marqueeSkills.forEach((s, idx) => {
+        const waveClass = idx % 2 === 0 ? 'mq-node-up' : 'mq-node-down';
         html += `
-          <div class="group relative overflow-hidden flex items-center gap-2 px-4 sm:px-5 py-2 rounded-2xl whitespace-nowrap bg-white/70 dark:bg-slate-800/70 border border-white/20 dark:border-slate-700/40 backdrop-blur-md hover:-translate-y-1 hover:scale-105 transition-all duration-300 shadow-lg shadow-black/5">
-            <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-300 bg-gradient-to-r from-${s.color}-500/10 to-transparent"></div>
-            <div class="relative z-10 w-7 h-7 sm:w-8 sm:h-8 rounded-xl flex items-center justify-center bg-${s.color}-500/10 border border-${s.color}-400/20">
-              <i class="${s.icon} text-${s.color}-400 text-xs sm:text-sm"></i>
-            </div>
-            <span class="relative z-10 text-[10px] sm:text-xs font-semibold tracking-wide text-slate-700 dark:text-slate-200">${s.name}</span>
+          <div class="mq-orbit-node ${waveClass} group">
+            <span class="mq-orbit-dot" aria-hidden="true"></span>
+            <span class="mq-pill-glow bg-${s.color}-500/20" aria-hidden="true"></span>
+            <span class="mq-pill-icon bg-${s.color}-500/12 border-${s.color}-400/30">
+              <i class="${s.icon} text-${s.color}-500 dark:text-${s.color}-400 text-xs sm:text-sm"></i>
+            </span>
+            <span class="mq-pill-label">${s.name}</span>
           </div>`;
       });
     }
@@ -173,11 +186,91 @@
   /* ── GLOBAL SCROLL PROGRESS RAIL, TIMELINE, ACTIVE NAV & ORBITAL PARALLAX ── */
   const scrollRail = document.getElementById('scroll-rail');
   const tlProgress = document.querySelector('.tl-progress');
+  const orbitTimeline = document.getElementById('resume-orbit');
+  const orbitFill = document.querySelector('.orbit-spine-fill');
+  const orbitProbe = document.querySelector('.orbit-probe');
   const resumeSec = document.getElementById('resume');
   const navSecs = document.querySelectorAll('section[id]');
   const navLinks = document.querySelectorAll('.nav-link');
   const orbitalArcs = document.querySelectorAll('.orbital-arc');
   const driftItems = document.querySelectorAll('.orbital-drift');
+
+  /* ── SCROLL-LINKED TEXT REVEAL (#about-bio) ── */
+  const scrollRevealEls = Array.from(document.querySelectorAll('.scroll-text-reveal'));
+  const scrollRevealGroups = scrollRevealEls.map(el => {
+    const words = [];
+    const walk = (node, flags) => {
+      if (node.nodeType === Node.TEXT_NODE) {
+        const parts = node.textContent.split(/(\s+)/);
+        const frag = document.createDocumentFragment();
+        parts.forEach(part => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) {
+            frag.appendChild(document.createTextNode(' '));
+            return;
+          }
+          const span = document.createElement('span');
+          span.className = 'str-word' +
+            (flags.accent ? ' is-accent' : '') +
+            (flags.strong && !flags.accent ? ' is-strong' : '');
+          span.textContent = part;
+          span.style.setProperty('--str-delay', `${Math.min(words.length * 16, 640)}ms`);
+          words.push(span);
+          frag.appendChild(span);
+        });
+        return frag;
+      }
+      if (node.nodeType === Node.ELEMENT_NODE) {
+        const nextFlags = {
+          accent: flags.accent || node.classList.contains('text-indigo-500'),
+          strong: flags.strong || node.tagName === 'STRONG'
+        };
+        const frag = document.createDocumentFragment();
+        Array.from(node.childNodes).forEach(child => {
+          const built = walk(child, nextFlags);
+          if (built) frag.appendChild(built);
+        });
+        return frag;
+      }
+      return null;
+    };
+
+    const rebuilt = walk(el, { accent: false, strong: false });
+    el.innerHTML = '';
+    if (rebuilt) el.appendChild(rebuilt);
+    return { el, words };
+  });
+
+  function updateScrollTextReveal() {
+    if (!scrollRevealGroups.length) return;
+    const wh = window.innerHeight;
+    const locked = document.documentElement.classList.contains('hero-locked');
+
+    scrollRevealGroups.forEach(({ el, words }) => {
+      if (!words.length) return;
+      if (prefersReduced) {
+        words.forEach(w => w.classList.add('is-lit'));
+        el.style.setProperty('--str-drift', '0px');
+        return;
+      }
+      if (locked) {
+        words.forEach(w => w.classList.remove('is-lit'));
+        el.style.setProperty('--str-drift', '0px');
+        return;
+      }
+
+      const r = el.getBoundingClientRect();
+      // Continuous subtle vertical scroll drift synced with orbital theme
+      const centerNorm = Math.max(-1.2, Math.min(1.2, (r.top + r.height * 0.5 - wh * 0.45) / wh));
+      el.style.setProperty('--str-drift', `${(centerNorm * 14).toFixed(1)}px`);
+
+      // Smoothly illuminate words when in view; gently dim again if scrolled far away
+      const inView = r.bottom > wh * 0.06 && r.top < wh * 0.92;
+      for (let i = 0; i < words.length; i++) {
+        words[i].classList.toggle('is-lit', inView);
+      }
+    });
+  }
 
   let scrollY = window.scrollY;
   function handleScrollUI() {
@@ -188,8 +281,16 @@
     if (scrollRail) scrollRail.style.width = (pct * 100).toFixed(2) + '%';
     document.body.style.setProperty('--scroll-hue', Math.round(220 + pct * 60));
 
-    // Resume timeline progress
-    if (tlProgress && resumeSec) {
+    // Resume orbital trajectory progress & traveling probe orb
+    if (orbitTimeline && (orbitFill || orbitProbe)) {
+      const r = orbitTimeline.getBoundingClientRect();
+      const wh = window.innerHeight;
+      const startLine = wh * 0.72;
+      const raw = (startLine - r.top) / Math.max(1, r.height);
+      const progPct = Math.max(0, Math.min(1, raw)) * 100;
+      if (orbitFill) orbitFill.style.height = progPct.toFixed(2) + '%';
+      if (orbitProbe) orbitProbe.style.top = progPct.toFixed(2) + '%';
+    } else if (tlProgress && resumeSec) {
       const r = resumeSec.getBoundingClientRect();
       const wh = window.innerHeight;
       tlProgress.style.height = Math.max(0, Math.min(1, (wh - r.top) / (r.height + wh))) * 100 + '%';
@@ -206,6 +307,9 @@
       });
       navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
     }
+
+    // Update scroll-linked word reveal in #about
+    updateScrollTextReveal();
 
     // Harmonized planetary orbital arc parallax across all sections
     if (!prefersReduced) {
@@ -334,9 +438,59 @@
     });
   }
 
-  /* ── UNIFIED 3D CARD TILT (Skills + Portfolio Projects + Sector Ready Card) ── */
+  /* ── 3D IDE SKILLS WORKSPACE TAB & EXPLORER SWITCHER ── */
+  const ideTriggers = Array.from(document.querySelectorAll('[data-ide-tab]'));
+  const ideCards = Array.from(document.querySelectorAll('.ide-mod-card[data-ide-cat]'));
+  const ideSoftWrap = document.getElementById('ide-soft-section');
+  const ideActivePath = document.getElementById('ide-active-path');
+  const ideCountEl = document.getElementById('ide-module-count');
+  const ideTechGrid = document.getElementById('ide-tech-grid');
+
+  if (ideTriggers.length && ideCards.length) {
+    function activateIdeTab(tabKey, fileName) {
+      ideTriggers.forEach(btn => {
+        const active = btn.dataset.ideTab === tabKey;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+
+      if (ideActivePath && fileName) ideActivePath.textContent = fileName;
+
+      let visibleCount = 0;
+      let techVisible = 0;
+      let softVisible = 0;
+
+      ideCards.forEach(card => {
+        const cat = card.dataset.ideCat;
+        const match = tabKey === 'all' || cat === tabKey;
+        card.classList.toggle('is-hidden', !match);
+        if (match) {
+          visibleCount++;
+          if (cat === 'soft') softVisible++;
+          else techVisible++;
+          card.classList.remove('is-entering-3d');
+          void card.offsetWidth;
+          card.classList.add('is-entering-3d');
+        }
+      });
+
+      if (ideTechGrid) ideTechGrid.classList.toggle('hidden', techVisible === 0);
+      if (ideSoftWrap) ideSoftWrap.classList.toggle('is-hidden', softVisible === 0);
+      if (ideCountEl) ideCountEl.textContent = `${visibleCount} module${visibleCount > 1 ? 's' : ''} active`;
+
+      if (typeof AOS !== 'undefined' && AOS.refresh) AOS.refresh();
+    }
+
+    ideTriggers.forEach(btn => {
+      btn.addEventListener('click', () => {
+        activateIdeTab(btn.dataset.ideTab, btn.dataset.ideName);
+      });
+    });
+  }
+
+  /* ── UNIFIED 3D CARD TILT (Skills + Roles + Resume Orbit + Portfolio Projects) ── */
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    const tiltTargets = document.querySelectorAll('.skill-card, .project-card, .sector-ready-card');
+    const tiltTargets = document.querySelectorAll('.skill-card, .role-card-3d, .orbit-card, .project-card, .sector-ready-card');
     tiltTargets.forEach(card => {
       const sheenLayer = card.classList.contains('skill-card') ? card.querySelector('.gb-inner') : card;
       if (!sheenLayer) return;
@@ -363,88 +517,55 @@
     });
   }
 
-  /* ── INTERACTIVE 3D PLANETARY SYSTEM SELECTOR (#portfolio) ── */
-  const planetBtns = Array.from(document.querySelectorAll('.sys-planet-btn[data-sector]'));
-  const showAllBtn = document.getElementById('planet-show-all');
-  const prevBtn = document.getElementById('planet-prev');
-  const nextBtn = document.getElementById('planet-next');
-  const readoutEl = document.getElementById('planet-active-readout');
-  const sectorGroups = document.querySelectorAll('.sector-group[data-sector-group]');
+  /* ── RESUME PLANETARY ORBIT FILTER & SCROLL-ACTIVE NODES ── */
+  const orbitFilterBtns = Array.from(document.querySelectorAll('.orbit-filter-btn[data-orbit-filter]'));
+  const orbitStations = Array.from(document.querySelectorAll('.orbit-station[data-orbit-cat]'));
 
-  const PLANET_META = {
-    erp:     { code: 'Planet 01 / 05', label: 'ERP & Dashboard Operasional' },
-    lms:     { code: 'Planet 02 / 05', label: 'LMS & Sistem Informasi Web' },
-    spk:     { code: 'Planet 03 / 05', label: 'SPK & Decision Support' },
-    landing: { code: 'Planet 04 / 05', label: 'Landing Page & Client Area' },
-    pos:     { code: 'Planet 05 / 05', label: 'POS & Sistem Kasir (Ready Slot)' },
-    all:     { code: 'All Sectors',    label: 'Menampilkan Semua 6 Proyek + Slot POS' }
-  };
-
-  const planetOrder = ['erp', 'lms', 'spk', 'landing', 'pos'];
-  let activeSector = 'erp';
-
-  function selectPlanetSector(sectorKey, animate = true) {
-    activeSector = sectorKey;
-
-    planetBtns.forEach(btn => {
-      const selected = btn.dataset.sector === sectorKey;
-      btn.classList.toggle('is-selected', selected);
-      btn.setAttribute('aria-selected', selected ? 'true' : 'false');
-      if (selected && animate && window.innerWidth < 768) {
-        btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-      }
-    });
-
-    if (showAllBtn) {
-      const isAll = sectorKey === 'all';
-      showAllBtn.classList.toggle('is-active', isAll);
-      showAllBtn.setAttribute('aria-selected', isAll ? 'true' : 'false');
-    }
-
-    if (readoutEl && PLANET_META[sectorKey]) {
-      readoutEl.innerHTML = `<span>${PLANET_META[sectorKey].code}</span> — ${PLANET_META[sectorKey].label}`;
-    }
-
-    sectorGroups.forEach(group => {
-      const match = sectorKey === 'all' || group.dataset.sectorGroup === sectorKey;
-      group.classList.toggle('is-hidden', !match);
-      if (match) {
-        group.classList.add('aos-animate');
-        if (animate) {
-          group.classList.remove('is-entering-3d');
-          void group.offsetWidth;
-          group.classList.add('is-entering-3d');
+  if (orbitStations.length && 'IntersectionObserver' in window) {
+    const stationIO = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in-orbit');
         }
-      }
-    });
-
-    if (typeof AOS !== 'undefined' && AOS.refresh) AOS.refresh();
-    window.dispatchEvent(new Event('scroll'));
-  }
-
-  if (planetBtns.length && sectorGroups.length) {
-    // Default view focuses cleanly on Planet 01 (ERP) so users experience the planet picker immediately
-    selectPlanetSector('erp', false);
-
-    planetBtns.forEach(btn => {
-      btn.addEventListener('click', () => selectPlanetSector(btn.dataset.sector, true));
-    });
-
-    if (showAllBtn) {
-      showAllBtn.addEventListener('click', () => {
-        selectPlanetSector(activeSector === 'all' ? 'erp' : 'all', true);
       });
-    }
-
-    const cyclePlanet = delta => {
-      const idx = planetOrder.indexOf(activeSector);
-      const base = idx === -1 ? 0 : idx;
-      const nextIdx = (base + delta + planetOrder.length) % planetOrder.length;
-      selectPlanetSector(planetOrder[nextIdx], true);
-    };
-    if (prevBtn) prevBtn.addEventListener('click', () => cyclePlanet(-1));
-    if (nextBtn) nextBtn.addEventListener('click', () => cyclePlanet(1));
+    }, { threshold: 0.25, rootMargin: '0px 0px -10% 0px' });
+    orbitStations.forEach(st => stationIO.observe(st));
   }
+
+  if (orbitFilterBtns.length && orbitStations.length) {
+    orbitFilterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.orbitFilter;
+        orbitFilterBtns.forEach(b => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+
+        let visibleIdx = 0;
+        orbitStations.forEach(st => {
+          const match = filter === 'all' || st.dataset.orbitCat === filter;
+          st.classList.toggle('is-hidden', !match);
+          if (match) {
+            // Re-alternate sides cleanly when filtered
+            const isLeft = visibleIdx % 2 === 0;
+            st.classList.toggle('orbit-left', isLeft);
+            st.classList.toggle('orbit-right', !isLeft);
+            visibleIdx++;
+            st.classList.add('aos-animate', 'is-in-orbit');
+            st.classList.remove('is-entering-3d');
+            void st.offsetWidth;
+            st.classList.add('is-entering-3d');
+          }
+        });
+
+        handleScrollUI();
+        if (typeof AOS !== 'undefined' && AOS.refresh) AOS.refresh();
+      });
+    });
+  }
+
+  /* ── 3D Project Planets Carousel handled by js/portfolio-planets.js ── */
 
   /* ── SMART NAVBAR ROUTING (Enter Planet / Return to Planet) ── */
   document.querySelectorAll('a[href^="#"]').forEach(link => {
@@ -480,9 +601,11 @@
     });
   });
 
-  /* ── 3D LANYARD ID CARD PHYSICS ── */
+  /* ── 3D HOLOGRAPHIC LANYARD & ID CARD PHYSICS ── */
   const idCard = document.getElementById('idCard');
+  const idLanyard = document.getElementById('idLanyard');
   const cardSheen = document.getElementById('cardSheen');
+  const cardHolo = document.getElementById('cardHologram');
   const groundShadow = document.getElementById('groundShadow');
   if (idCard) {
     const scene = idCard.closest('.id-scene') || idCard.parentElement;
@@ -491,22 +614,31 @@
     scene.addEventListener('mouseleave', () => { hv = false; tx = -4; ty = 0; });
     scene.addEventListener('mousemove', e => {
       const r = idCard.getBoundingClientRect();
-      tx = -4 + ((e.clientY - r.top - r.height / 2) / (r.height / 2)) * -12;
-      ty = ((e.clientX - r.left - r.width / 2) / (r.width / 2)) * 12;
+      tx = -4 + ((e.clientY - r.top - r.height / 2) / (r.height / 2)) * -13;
+      ty = ((e.clientX - r.left - r.width / 2) / (r.width / 2)) * 15;
     });
     (function cardLoop() {
-      if (!hv) { ti += 0.011; tx = -4 + Math.sin(ti * 0.55) * 2; ty = Math.sin(ti) * 2.5; }
-      cx += (tx - cx) * 0.08;
-      cy += (ty - cy) * 0.08;
-      idCard.style.transform = `perspective(900px) translateY(${hv ? -10 : 0}px) rotateX(${cx}deg) rotateY(${cy}deg)`;
+      if (!hv) { ti += 0.012; tx = -3.5 + Math.sin(ti * 0.55) * 2.4; ty = Math.sin(ti) * 3.2; }
+      cx += (tx - cx) * 0.085;
+      cy += (ty - cy) * 0.085;
+      idCard.style.transform = `perspective(1050px) translateY(${hv ? -10 : Math.sin(ti * 0.8) * 3}px) rotateX(${cx}deg) rotateY(${cy}deg) rotateZ(${cy * -0.09}deg)`;
+      if (idLanyard) {
+        idLanyard.style.transform = `rotate(${(cy * -0.14).toFixed(2)}deg)`;
+      }
       if (cardSheen) {
-        const sx = 50 + cy * 2.5;
-        const sy = 50 - cx * 2;
-        cardSheen.style.background = `radial-gradient(ellipse at ${sx}% ${sy}%,rgba(255,255,255,.08) 0%,transparent 65%)`;
+        const sx = 50 + cy * 3.0;
+        const sy = 50 - cx * 2.6;
+        cardSheen.style.background = `radial-gradient(ellipse at ${sx}% ${sy}%, rgba(255,255,255,.18) 0%, rgba(255,255,255,.04) 36%, transparent 68%)`;
+      }
+      if (cardHolo) {
+        const ang = 115 + cy * 4.5 + cx * 2.2;
+        const pos = 50 + cy * 3.5;
+        cardHolo.style.background = `linear-gradient(${ang}deg, transparent 15%, rgba(99,102,241,.18) ${pos - 14}%, rgba(56,189,248,.22) ${pos}%, rgba(236,72,153,.16) ${pos + 14}%, transparent 85%)`;
+        cardHolo.style.opacity = hv ? '0.95' : '0.42';
       }
       if (groundShadow) {
-        groundShadow.style.opacity = hv ? 0.35 : 0.18;
-        groundShadow.style.transform = `scaleX(${hv ? 1.3 : 1})`;
+        groundShadow.style.opacity = hv ? 0.42 : 0.22;
+        groundShadow.style.transform = `scaleX(${hv ? 1.25 : 1}) translateX(${(-cy * 1.4).toFixed(1)}px)`;
       }
       requestAnimationFrame(cardLoop);
     })();
