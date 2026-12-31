@@ -5,799 +5,66 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portfolio – Rifki Syarip</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Instant theme, hero-lock & one-time loader check (prevents flicker) -->
   <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: { display: ['Syne', 'sans-serif'], body: ['DM Sans', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
-          keyframes: {
-            gradShift: { '0%,100%': { backgroundPosition: '0% 50%' }, '50%': { backgroundPosition: '100% 50%' } },
-            blob: { '0%,100%': { borderRadius: '60% 40% 30% 70%/60% 30% 70% 40%' }, '50%': { borderRadius: '30% 60% 70% 40%/50% 60% 30% 60%' } },
-            aurora: { '0%,100%': { opacity: '.6', transform: 'scale(1) translate(0,0)' }, '50%': { opacity: '.5', transform: 'scale(.97) translate(-1%,2%)' } },
-            floatUp: { '0%': { transform: 'translateY(0)', opacity: '.5' }, '100%': { transform: 'translateY(-120px)', opacity: '0' } },
-            marquee: { '0%': { transform: 'translateX(0)' }, '100%': { transform: 'translateX(-50%)' } },
-            pulseDot: { '0%,100%': { boxShadow: '0 0 0 0 rgba(99,102,241,.5)' }, '70%': { boxShadow: '0 0 0 12px rgba(99,102,241,0)' } },
-            flowLine: { '0%': { transform: 'translateY(-100%)' }, '100%': { transform: 'translateY(100%)' } },
-            lanyardIdle: { '0%,100%': { transform: 'translateX(-50%) rotate(-.8deg)' }, '50%': { transform: 'translateX(-50%) rotate(.8deg)' } },
-            fadeUp: { 'from': { opacity: '0', transform: 'translateY(24px)' }, 'to': { opacity: '1', transform: 'translateY(0)' } },
-          },
-          animation: {
-            gradShift: 'gradShift 14s ease infinite',
-            blob: 'blob 14s infinite ease-in-out',
-            'blob-d1': 'blob 14s 2s infinite ease-in-out',
-            'blob-d2': 'blob 14s 4.5s infinite ease-in-out',
-            aurora: 'aurora 12s ease-in-out infinite',
-            'aurora-r': 'aurora 16s ease-in-out infinite reverse',
-            'aurora-s': 'aurora 20s ease-in-out infinite',
-            floatUp: 'floatUp 6s infinite ease-in-out',
-            marquee: 'marquee 24s linear infinite',
-            pulseDot: 'pulseDot 2.5s infinite',
-            flowLine: 'flowLine 3.5s linear infinite',
-            lanyardIdle: 'lanyardIdle 4s ease-in-out infinite',
-            fadeUp: 'fadeUp .6s ease both',
-          }
-        }
-      }
+    if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark');
+    document.documentElement.classList.add('hero-locked');
+    if (sessionStorage.getItem('portfolio_intro_seen') === '1') {
+      document.documentElement.classList.add('skip-loader');
+    } else {
+      document.documentElement.classList.add('loader-active');
     }
   </script>
+
+  <!-- External Libraries -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind-config.js"></script>
   <link
     href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
   <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-  <style>
-    /* scrollbar */
-    ::-webkit-scrollbar {
-      width: 4px
-    }
 
-    ::-webkit-scrollbar-track {
-      background: transparent
-    }
-
-    ::-webkit-scrollbar-thumb {
-      background: linear-gradient(to bottom, #6366f1, #8b5cf6);
-      border-radius: 4px
-    }
-
-    /* bg anim */
-    .bg-anim {
-      background: linear-gradient(-45deg, #eef2ff, #e0e7ff, #f0fdf4, #eff6ff, #fdf4ff, #f5f3ff);
-      background-size: 400% 400%;
-      animation: gradShift 14s ease infinite
-    }
-
-    .dark .bg-anim {
-      background: linear-gradient(-45deg, #0f172a, #1e1b4b, #0c1a2e, #0f172a, #1a0a2e, #0f1730);
-      background-size: 400% 400%
-    }
-
-    /* mouse glow */
-    .mouse-glow {
-      pointer-events: none;
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      transition: background .12s
-    }
-
-    /* grid */
-    .grid-pat {
-      background-image: linear-gradient(rgba(99, 102, 241, .04) 1px, transparent 1px), linear-gradient(90deg, rgba(99, 102, 241, .04) 1px, transparent 1px);
-      background-size: 40px 40px
-    }
-
-    .dark .grid-pat {
-      background-image: linear-gradient(rgba(99, 102, 241, .07) 1px, transparent 1px), linear-gradient(90deg, rgba(99, 102, 241, .07) 1px, transparent 1px);
-      background-size: 40px 40px
-    }
-
-    /* nav blur */
-    .nav-blur {
-      background: rgba(255, 255, 255, .72);
-      backdrop-filter: blur(20px) saturate(180%);
-      border-bottom: 1px solid rgba(99, 102, 241, .1)
-    }
-
-    .dark .nav-blur {
-      background: rgba(15, 23, 42, .75);
-      border-bottom: 1px solid rgba(99, 102, 241, .15)
-    }
-
-    /* nav link underline */
-    .nav-link {
-      position: relative;
-      padding-bottom: 2px
-    }
-
-    .nav-link::after {
-      content: '';
-      position: absolute;
-      bottom: -2px;
-      left: 0;
-      width: 0;
-      height: 2px;
-      background: linear-gradient(to right, #6366f1, #8b5cf6);
-      border-radius: 2px;
-      transition: width .28s ease
-    }
-
-    .nav-link:hover::after,
-    .nav-link.active::after {
-      width: 100%
-    }
-
-    /* hamburger */
-    .hamburger span {
-      display: block;
-      width: 22px;
-      height: 2px;
-      background: currentColor;
-      border-radius: 2px;
-      transition: all .3s cubic-bezier(.23, 1, .32, 1);
-      transform-origin: center
-    }
-
-    .hamburger.open span:nth-child(1) {
-      transform: translateY(7px) rotate(45deg)
-    }
-
-    .hamburger.open span:nth-child(2) {
-      opacity: 0;
-      transform: scaleX(0)
-    }
-
-    .hamburger.open span:nth-child(3) {
-      transform: translateY(-7px) rotate(-45deg)
-    }
-
-    /* mobile menu */
-    #mobile-menu {
-      transform: translateY(-10px);
-      opacity: 0;
-      pointer-events: none;
-      transition: all .35s cubic-bezier(.23, 1, .32, 1)
-    }
-
-    #mobile-menu.open {
-      transform: translateY(0);
-      opacity: 1;
-      pointer-events: all
-    }
-
-    /* mobile nav link */
-    .mob-link {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 14px;
-      border-radius: 12px;
-      transition: all .22s ease
-    }
-
-    .mob-link:hover {
-      background: rgba(99, 102, 241, .08);
-      color: #6366f1
-    }
-
-    /* shine */
-    .shine {
-      position: relative;
-      overflow: hidden
-    }
-
-    .shine::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, .12) 50%, transparent 70%);
-      transform: translateX(-100%);
-      transition: transform .5s ease;
-      pointer-events: none;
-      z-index: 1
-    }
-
-    .shine:hover::before {
-      transform: translateX(100%)
-    }
-
-    /* grad-border inner */
-    .gb-inner {
-      background: rgba(255, 255, 255, .85);
-      backdrop-filter: blur(14px);
-      border-radius: 19px;
-      height: 100%
-    }
-
-    .dark .gb-inner {
-      background: rgba(15, 23, 42, .82)
-    }
-
-    /* card hover */
-    .card-h {
-      transition: all .38s cubic-bezier(.23, 1, .32, 1)
-    }
-
-    .card-h:hover {
-      transform: translateY(-7px) scale(1.012);
-      box-shadow: 0 24px 50px rgba(99, 102, 241, .13), 0 4px 12px rgba(0, 0, 0, .08)
-    }
-
-    /* timeline line */
-    .tl-line::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to bottom, transparent, rgba(99, 102, 241, .25), transparent);
-      animation: flowLine 3.5s linear infinite
-    }
-
-    /* progress */
-    .tl-progress {
-      height: 0%;
-      transition: height .35s ease-out
-    }
-
-    /* toggle */
-    .tog {
-      width: 48px;
-      height: 26px;
-      border-radius: 999px;
-      background: #e2e8f0;
-      transition: background .3s;
-      position: relative;
-      cursor: pointer;
-      border: 1px solid rgba(0, 0, 0, .06)
-    }
-
-    .dark .tog {
-      background: #334155
-    }
-
-    .tog-thumb {
-      position: absolute;
-      top: 3px;
-      left: 3px;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: white;
-      transition: all .3s cubic-bezier(.23, 1, .32, 1);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 11px;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, .15)
-    }
-
-    .tog-thumb.on {
-      left: 25px;
-      background: #6366f1
-    }
-
-    /* lanyard */
-    .lanyard {
-      animation: lanyardIdle 4s ease-in-out infinite;
-      transform-origin: top center
-    }
-
-    /* barcode */
-    #bc div {
-      flex: none;
-      margin-right: 1px;
-      border-radius: 1px
-    }
-
-    /* particle */
-    .ptcl {
-      position: absolute;
-      border-radius: 50%;
-      pointer-events: none;
-      animation: floatUp 6s infinite ease-in-out
-    }
-
-    /* mobile card scale */
-    @media(max-width:360px) {
-      .id-scene {
-        transform: scale(.78)
-      }
-    }
-
-    @media(min-width:361px) and (max-width:480px) {
-      .id-scene {
-        transform: scale(.88)
-      }
-    }
-
-    /* marquee */
-    .mq-track {
-      display: flex;
-      width: max-content;
-      animation: marquee 24s linear infinite
-    }
-
-    .mq-wrap:hover .mq-track {
-      animation-play-state: paused
-    }
-
-    /* scroll color blend */
-    body {
-      transition: background-position .5s ease
-    }
-
-    /* portfolio — product case-study layout */
-    .portfolio-shell {
-      position: relative;
-      border: 1px solid rgba(148, 163, 184, .28);
-      border-radius: 24px;
-      background: rgba(255, 255, 255, .66);
-      box-shadow: 0 18px 48px rgba(15, 23, 42, .045);
-      backdrop-filter: blur(12px)
-    }
-
-    .dark .portfolio-shell {
-      background: rgba(15, 23, 42, .50);
-      border-color: rgba(148, 163, 184, .16);
-      box-shadow: none
-    }
-
-    .project-card {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      border: 1px solid rgba(148, 163, 184, .24);
-      border-radius: 16px;
-      background: rgba(255, 255, 255, .86);
-      transition: transform .32s cubic-bezier(.23, 1, .32, 1), border-color .32s ease, box-shadow .32s ease
-    }
-
-    .dark .project-card {
-      background: rgba(15, 23, 42, .72);
-      border-color: rgba(148, 163, 184, .16)
-    }
-
-    .project-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(79, 70, 229, .38);
-      box-shadow: 0 14px 32px rgba(15, 23, 42, .09)
-    }
-
-    .dark .project-card:hover {
-      box-shadow: 0 14px 32px rgba(0, 0, 0, .26)
-    }
-
-    .project-visual {
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: .7rem;
-      background: #eef2f7;
-      isolation: isolate
-    }
-
-    .project-visual::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 1.8rem;
-      background: linear-gradient(180deg, rgba(255, 255, 255, .78), rgba(255, 255, 255, .14));
-      border-bottom: 1px solid rgba(148, 163, 184, .18);
-      pointer-events: none
-    }
-
-    .dark .project-visual {
-      background: #172033
-    }
-
-    .dark .project-visual::before {
-      background: linear-gradient(180deg, rgba(255, 255, 255, .08), transparent);
-      border-color: rgba(148, 163, 184, .12)
-    }
-
-    .project-visual::after {
-      content: '';
-      position: absolute;
-      top: .72rem;
-      left: 1rem;
-      width: .34rem;
-      height: .34rem;
-      border-radius: 999px;
-      background: #f87171;
-      box-shadow: .56rem 0 #fbbf24, 1.12rem 0 #34d399;
-      opacity: .75;
-      pointer-events: none
-    }
-
-    .project-visual img {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      height: 100%;
-      padding-top: .9rem;
-      object-fit: contain;
-      filter: drop-shadow(0 8px 12px rgba(15, 23, 42, .10));
-      transition: transform .35s ease
-    }
-
-    .project-card:hover .project-visual img {
-      transform: translateY(-2px)
-    }
-
-    .project-number {
-      font-family: 'JetBrains Mono', monospace;
-      letter-spacing: .12em
-    }
-
-    .project-tag {
-      display: inline-flex;
-      align-items: center;
-      border: 1px solid currentColor;
-      border-radius: 999px;
-      padding: .3rem .58rem;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: .61rem;
-      font-weight: 500;
-      line-height: 1;
-      letter-spacing: .02em
-    }
-
-    .project-link {
-      display: none
-    }
-
-    .dark .project-link {
-      display: none
-    }
-
-    .portfolio-rule {
-      height: 1px;
-      background: rgba(148, 163, 184, .26)
-    }
-
-    /* skills — calm editorial layout */
-    .skills-shell {
-      position: relative;
-      overflow: hidden;
-      border: 1px solid rgba(148, 163, 184, .24);
-      border-radius: 24px;
-      background: rgba(255, 255, 255, .62);
-      box-shadow: 0 18px 48px rgba(15, 23, 42, .045);
-      backdrop-filter: blur(12px)
-    }
-
-    .dark .skills-shell {
-      background: rgba(15, 23, 42, .5);
-      border-color: rgba(148, 163, 184, .16);
-      box-shadow: none
-    }
-
-    .skill-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: .66rem;
-      font-weight: 600;
-      letter-spacing: .12em;
-      text-transform: uppercase
-    }
-
-    .skills-divider {
-      height: 1px;
-      background: rgba(148, 163, 184, .24)
-    }
-
-    .skill-card {
-      position: relative;
-      border-radius: 16px;
-      transform-style: preserve-3d;
-      will-change: transform
-    }
-
-    .skill-card .gb-inner {
-      height: 100%;
-      min-height: 164px;
-      border: 1px solid rgba(148, 163, 184, .22);
-      border-radius: 16px;
-      background: rgba(255, 255, 255, .78);
-      box-shadow: 0 8px 20px rgba(15, 23, 42, .035);
-      transition: border-color .28s ease, box-shadow .28s ease, background .28s ease
-    }
-
-    .dark .skill-card .gb-inner {
-      background: rgba(15, 23, 42, .7);
-      border-color: rgba(148, 163, 184, .16);
-      box-shadow: none
-    }
-
-    .skill-card:hover .gb-inner {
-      border-color: color-mix(in srgb, var(--skill-accent) 42%, transparent);
-      box-shadow: 0 16px 30px rgba(15, 23, 42, .09)
-    }
-
-    .dark .skill-card:hover .gb-inner {
-      box-shadow: 0 16px 30px rgba(0, 0, 0, .2)
-    }
-
-    .skill-icon {
-      display: flex;
-      width: 2.75rem;
-      height: 2.75rem;
-      align-items: center;
-      justify-content: center;
-      flex: 0 0 auto;
-      border-radius: 12px;
-      color: var(--skill-accent);
-      background: color-mix(in srgb, var(--skill-accent) 10%, transparent);
-      transition: transform .28s ease
-    }
-
-    .skill-card:hover .skill-icon {
-      transform: translateY(-2px)
-    }
-
-    .skill-detail {
-      color: #64748b;
-      font-size: .82rem;
-      line-height: 1.65rem
-    }
-
-    .dark .skill-detail {
-      color: #a8b4c7
-    }
-
-    @media (max-width: 640px) {
-      .skills-shell {
-        border-radius: 20px
-      }
-
-      .skill-card .gb-inner {
-        min-height: 0
-      }
-    }
-
-    /* footer — restrained editorial layout */
-    .footer-shell {
-      border-top: 1px solid rgba(148, 163, 184, .28);
-      color: #cbd5e1
-    }
-
-    .dark .footer-shell {
-      border-color: rgba(148, 163, 184, .18)
-    }
-
-    .footer-kicker {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: .65rem;
-      font-weight: 600;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      color: #6366f1
-    }
-
-    .dark .footer-kicker { color: #a5b4fc }
-
-    .footer-rule {
-      height: 1px;
-      background: linear-gradient(90deg, rgba(99, 102, 241, .34), rgba(124, 58, 237, .22), rgba(148, 163, 184, .18))
-    }
-
-    .footer-social {
-      display: inline-flex;
-      width: 2.3rem;
-      height: 2.3rem;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid rgba(99, 102, 241, .25);
-      border-radius: 999px;
-      color: #6366f1;
-      transition: color .2s ease, border-color .2s ease, background .2s ease
-    }
-
-    .dark .footer-social {
-      color: #a5b4fc;
-      border-color: rgba(165, 180, 252, .28)
-    }
-
-    .footer-social:hover {
-      color: #fff;
-      border-color: transparent;
-      background: linear-gradient(135deg, #6366f1, #7c3aed)
-    }
-
-    .dark .footer-social:hover { color: #fff }
-
-    .footer-link {
-      color: #64748b;
-      transition: color .2s ease
-    }
-
-    .dark .footer-link { color: #94a3b8 }
-    .footer-link:hover { color: #6366f1 }
-    .dark .footer-link:hover { color: #c4b5fd }
-
-    .footer-contact {
-      display: grid;
-      grid-template-columns: 1.25rem minmax(0, 1fr);
-      align-items: start;
-      gap: .7rem;
-      color: #64748b;
-      transition: color .2s ease
-    }
-
-    .dark .footer-contact { color: #94a3b8 }
-    .footer-contact:hover { color: #6366f1 }
-    .dark .footer-contact:hover { color: #c4b5fd }
-
-    .footer-contact-icon { color: #7c3aed; padding-top: .12rem }
-
-    .footer-signature {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 1rem;
-      margin-top: 3.5rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid rgba(99, 102, 241, .18)
-    }
-
-    .footer-signature-name {
-      font-family: 'Syne', sans-serif;
-      font-size: clamp(2.1rem, 8vw, 5.4rem);
-      font-weight: 800;
-      line-height: .82;
-      letter-spacing: -.07em;
-      color: rgba(99, 102, 241, .13);
-      user-select: none
-    }
-
-    .dark .footer-signature-name { color: rgba(165, 180, 252, .16) }
-
-    .footer-signature-meta {
-      padding-bottom: .15rem;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: .61rem;
-      letter-spacing: .11em;
-      text-transform: uppercase;
-      white-space: nowrap;
-      color: #94a3b8
-    }
-
-    @media (max-width: 640px) {
-      .footer-signature { margin-top: 2.75rem; align-items: flex-end }
-      .footer-signature-meta { display: none }
-    }
-    .portfolio-footer {
-      --footer-ink: #182238;
-      --footer-muted: #64748b;
-      --footer-line: rgba(100, 116, 139, .22);
-      --footer-accent: #6355cb;
-      margin-top: 2rem;
-      padding: 0 24px 24px;
-      color: var(--footer-ink);
-      background: rgba(248, 250, 252, .55);
-      border-top: 1px solid var(--footer-line)
-    }
-
-    .dark .portfolio-footer {
-      --footer-ink: #e2e8f0;
-      --footer-muted: #94a3b8;
-      --footer-line: rgba(148, 163, 184, .2);
-      --footer-accent: #b2a5ef;
-      background: rgba(15, 23, 42, .55)
-    }
-
-    .footer-wrap {
-      max-width: 1152px;
-      margin: 0 auto;
-    }
-
-    .footer-directory {
-      display: grid;
-      grid-template-columns: minmax(0, 1.5fr) minmax(0, .8fr) minmax(0, 1fr);
-      gap: clamp(28px, 5vw, 72px);
-      padding: 52px 0 40px;
-      align-items: start;
-    }
-
-    .footer-identity { min-width: 0; padding-right: 24px }
-    .footer-person {
-      font-family: 'Syne', sans-serif;
-      font-size: 21px;
-      font-weight: 700;
-      line-height: 1.3;
-      letter-spacing: -.035em;
-      color: var(--footer-accent);
-    }
-
-    .footer-role { margin-top: 8px; font-size: 13px; font-weight: 500 }
-    .footer-location { margin-top: 24px; color: var(--footer-muted); font-size: 12px }
-    .footer-email-address {
-      display: inline-block;
-      padding-bottom: 4px;
-      border-bottom: 1px solid var(--footer-line);
-      color: var(--footer-ink);
-      overflow-wrap: anywhere;
-    }
-
-    .footer-eyebrow {
-      margin: 5px 0 18px;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--footer-muted);
-    }
-
-    .footer-nav-list, .footer-external-list {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 0;
-      font-size: 13px;
-      line-height: 1.5;
-    }
-
-    .footer-nav-list a, .footer-external-list a {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      min-height: 36px;
-      padding: 7px 0;
-      gap: 12px;
-    }
-
-    .footer-external-list a { border-bottom: 1px solid var(--footer-line) }
-    .footer-external-list a:last-child { border-bottom: 0 }
-    .footer-external-list span { color: var(--footer-muted); transition: transform .2s }
-    .footer-external-list a:hover span { transform: translate(2px, -2px) }
-    .portfolio-footer a { transition: color .2s }
-    .portfolio-footer a:hover { color: var(--footer-accent) }
-    .portfolio-footer a:focus-visible { outline: 2px solid var(--footer-accent); outline-offset: 5px; border-radius: 2px }
-
-    .footer-end {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      border-top: 1px solid var(--footer-line);
-      padding-top: 20px;
-      font-size: 11px;
-      color: var(--footer-muted);
-    }
-
-    .footer-end a { display: inline-flex; align-items: center; gap: 12px; padding: 6px 0 }
-    .footer-end a span { font-size: 16px; color: var(--footer-accent) }
-
-    @media (max-width: 900px) {
-      .footer-directory { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; padding-top: 36px }
-      .footer-identity { grid-column: 1 / -1; padding: 0 0 28px; border-bottom: 1px solid var(--footer-line) }
-      .footer-location { margin-top: 16px }
-    }
-
-    @media (max-width: 480px) {
-      .portfolio-footer { padding: 0 20px 24px }
-      .footer-directory { grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: 24px }
-      .footer-person { font-size: 20px }
-      .footer-nav-list, .footer-external-list { font-size: 12px }
-      .footer-end { font-size: 10px; gap: 12px; flex-wrap: wrap }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .portfolio-footer a, .footer-external-list span { transition: none }
-    }
-  </style>
+  <!-- Separated Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/planet.css">
 </head>
 
 <body
-  class="bg-anim font-body relative overflow-x-hidden text-slate-700 dark:text-slate-200 transition-colors duration-500">
+  class="bg-anim font-body relative overflow-x-clip text-slate-700 dark:text-slate-200 transition-colors duration-500">
+
+  <!-- ONE-TIME INITIAL LOADING SCREEN (hanya tampil saat awal buka web) -->
+  <div id="app-loader" role="status" aria-live="polite" aria-label="Memuat portofolio 3D">
+    <div class="loader-orb-wrap" aria-hidden="true">
+      <div class="loader-orb-halo"></div>
+      <div class="loader-ring loader-ring-2"></div>
+      <div class="loader-ring loader-ring-1"></div>
+      <div class="loader-orb-core"></div>
+    </div>
+    <p class="loader-title">Rifki Syarip</p>
+    <div class="loader-bar-shell" aria-hidden="true">
+      <div id="loader-bar-fill" class="loader-bar-fill"></div>
+    </div>
+    <div class="loader-meta">
+      <span id="loader-status">Menginisialisasi ruang 3D...</span>
+      <span id="loader-pct">0%</span>
+    </div>
+  </div>
+
+  <!-- PURE ATMOSPHERIC TRANSITION VEIL (tanpa loading text saat pindah ke #about) -->
+  <div id="planet-warp-overlay" aria-hidden="true"></div>
+
+  <!-- TOP ORBITAL SCROLL PROGRESS RAIL -->
+  <div id="scroll-rail" aria-hidden="true"></div>
+
+  <!-- GLOBAL AMBIENT COSMIC STARDUST CANVAS (menyelaraskan nuansa planet di semua section) -->
+  <canvas id="cosmic-canvas" aria-hidden="true"></canvas>
 
   <!-- MOUSE GLOW -->
   <div id="mglow" class="mouse-glow"></div>
 
-  <!-- FIXED BG -->
+  <!-- FIXED AURORA & GRID BG -->
   <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none grid-pat">
     <div
       class="animate-aurora absolute w-[700px] h-[700px] rounded-full blur-[120px] bg-indigo-300/20 dark:bg-indigo-600/10 -top-48 -left-48">
@@ -818,7 +85,7 @@
   <!-- NAVBAR -->
   <nav class="nav-blur fixed top-0 w-full z-50 shadow-sm shadow-indigo-500/5">
     <div class="max-w-6xl mx-auto flex justify-between items-center px-5 sm:px-8 py-3.5">
-      <a href="#about" class="flex items-center gap-2 group">
+      <a href="#home" class="flex items-center gap-2 group">
         <div
           class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shadow-md shadow-indigo-400/30 group-hover:scale-110 transition-transform duration-200">
           <i class="fa-solid fa-code text-white text-xs"></i>
@@ -828,6 +95,7 @@
           Syarip</span>
       </a>
       <ul class="hidden md:flex gap-7 font-medium text-sm items-center text-slate-600 dark:text-slate-300">
+        <li><a href="#home" class="nav-link active hover:text-indigo-500 transition-colors">Home</a></li>
         <li><a href="#about" class="nav-link hover:text-indigo-500 transition-colors">About</a></li>
         <li><a href="#resume" class="nav-link hover:text-indigo-500 transition-colors">Resume</a></li>
         <li><a href="#skills" class="nav-link hover:text-indigo-500 transition-colors">Skills</a></li>
@@ -851,6 +119,8 @@
         <div id="mob-inner" class="p-3 border border-slate-200/60 dark:border-slate-700/40 rounded-2xl"
           style="background:rgba(255,255,255,.95);backdrop-filter:blur(24px)">
           <ul class="space-y-0.5 text-sm font-medium text-slate-600 dark:text-slate-300">
+            <li><a href="#home" class="mob-link" onclick="closeMenu()"><i
+                  class="fa fa-globe w-4 text-center text-indigo-400"></i>Home</a></li>
             <li><a href="#about" class="mob-link" onclick="closeMenu()"><i
                   class="fa fa-user w-4 text-center text-indigo-400"></i>About</a></li>
             <li><a href="#resume" class="mob-link" onclick="closeMenu()"><i
@@ -867,8 +137,89 @@
     </div>
   </nav>
 
+  <!-- 3D PLANET HERO -->
+  <section id="home" class="planet-hero pt-20 pb-10 sm:pb-12 px-5 sm:px-8" aria-label="Pembuka Interaktif 3D Planet">
+    <!-- Interactive 3D Canvas Stage -->
+    <div id="planet-stage" aria-hidden="true">
+      <div id="planet-fallback" class="planet-fallback"></div>
+      <canvas id="planet-canvas"></canvas>
+      <div id="planet-geo-tag" class="planet-geo-tag">
+        <span class="planet-geo-dot"></span>
+        <span>Tasikmalaya, ID · 7.3°S 108.2°E</span>
+      </div>
+    </div>
+
+    <!-- Foreground Balanced Editorial Layer -->
+    <div class="planet-content-layer max-w-6xl mx-auto flex flex-col justify-between lg:min-h-[calc(100svh-8rem)]">
+      <div class="planet-spacer lg:hidden"></div>
+
+      <div class="my-auto py-4 lg:py-10">
+        <div class="planet-copy">
+          <div class="planet-eyebrow mb-5 sm:mb-6">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>Welcome · Rifki Syarip</span>
+          </div>
+
+          <h1 class="planet-headline mb-5">
+            Welcome to<br>
+            <span
+              class="bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-500 bg-clip-text text-transparent">My Portfolio.</span>
+          </h1>
+
+          <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed max-w-md mb-7">
+            I'm <strong class="font-semibold text-slate-800 dark:text-white">Rifki Syarip</strong> — a Web Developer
+            crafting responsive ERP dashboards, web applications, and interactive digital experiences from Tasikmalaya to the world.
+          </p>
+
+          <div class="planet-copy-actions flex flex-wrap gap-3">
+            <a href="#about" id="btn-jelajahi" data-enter-target="#about"
+              class="group inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-white text-sm font-semibold bg-gradient-to-r from-indigo-500 to-violet-600 shadow-lg shadow-indigo-500/30 hover:shadow-indigo-500/50 hover:-translate-y-0.5 transition-all duration-200">
+              <i class="fa-solid fa-compass text-xs group-hover:rotate-45 transition-transform duration-300"></i>
+              Explore Profile
+            </a>
+            <a href="#portfolio" data-enter-target="#portfolio"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-slate-700 dark:text-slate-200 text-sm font-semibold bg-white/75 dark:bg-slate-800/65 border border-slate-200/90 dark:border-slate-700/80 hover:border-indigo-400/50 hover:-translate-y-0.5 transition-all duration-200 backdrop-blur-md">
+              <i class="fa-solid fa-circle-nodes text-xs text-indigo-400"></i> Explore Projects
+            </a>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Bottom Interactive Controls Dock -->
+      <div class="planet-bottom-dock flex items-end justify-between gap-4 pt-5 lg:pt-0">
+        <span class="planet-drag-hint">
+          <i class="fa-solid fa-arrows-rotate text-[10px] text-indigo-400"></i>
+          Drag planet to orbit
+        </span>
+
+        <div class="planet-ctrl-bar" role="toolbar" aria-label="Kontrol tampilan planet 3D">
+          <button type="button" class="planet-ctrl-btn is-active" data-preset="orbit">Orbit</button>
+          <button type="button" class="planet-ctrl-btn" data-preset="close">Close</button>
+          <button type="button" class="planet-ctrl-btn" data-preset="system">System</button>
+          <span class="planet-ctrl-sep" aria-hidden="true"></span>
+          <button type="button" class="planet-ctrl-btn planet-ctrl-icon" id="planet-toggle-spin"
+            title="Jeda / Putar rotasi" aria-label="Jeda atau putar rotasi">
+            <i class="fa-solid fa-pause text-[10px]"></i>
+          </button>
+          <button type="button" class="planet-ctrl-btn planet-ctrl-icon" id="planet-reset-view"
+            title="Reset sudut pandang" aria-label="Reset sudut pandang">
+            <i class="fa-solid fa-rotate-left text-[10px]"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" class="hero-enter-cue" data-enter-target="#about" aria-label="Enter portfolio">
+      <i class="fa-solid fa-lock text-[9px] opacity-75"></i>
+      <span>Click Explore to enter</span>
+      <i class="fa-solid fa-arrow-right text-[9px]"></i>
+    </button>
+  </section>
+
   <!-- ABOUT -->
-  <section id="about" class="pt-28 sm:pt-32 pb-20 px-4 sm:px-6">
+  <section id="about" class="orbital-section pt-28 sm:pt-32 pb-20 px-4 sm:px-6">
+    <div class="orbital-arc orbital-arc-about" data-speed="38" data-rot="-20" aria-hidden="true"></div>
     <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-14 lg:gap-20 items-center">
       <!-- 3D ID CARD -->
       <div class="flex justify-center items-start order-1 lg:order-none" data-aos="fade-right">
@@ -1051,121 +402,14 @@
         </div>
 
         <!-- Marquee -->
-        <div class="mq-track flex items-center gap-3 sm:gap-4 w-max">
-
-          <!-- Skills Generated -->
-          <script>
-            const skills = [
-              { name: 'Laravel', icon: 'fab fa-laravel', color: 'red' },
-              { name: 'React', icon: 'fab fa-react', color: 'cyan' },
-              { name: 'Angular', icon: 'fab fa-angular', color: 'red' },
-              { name: 'Tailwind CSS', icon: 'fa-solid fa-wind', color: 'sky' },
-              { name: 'REST API', icon: 'fa-solid fa-plug', color: 'indigo' },
-              { name: 'MySQL', icon: 'fa-solid fa-database', color: 'blue' },
-              { name: 'PHP', icon: 'fab fa-php', color: 'violet' },
-              { name: 'Kotlin', icon: 'fa-solid fa-mobile-screen', color: 'purple' },
-              { name: 'Git', icon: 'fab fa-git-alt', color: 'orange' },
-              { name: 'CodeIgniter', icon: 'fa-solid fa-fire', color: 'red' },
-              { name: 'JavaScript', icon: 'fab fa-js', color: 'yellow' },
-              { name: 'HTML & CSS', icon: 'fa-solid fa-code', color: 'pink' },
-              { name: 'Linux', icon: 'fab fa-linux', color: 'emerald' },
-              { name: 'Postman', icon: 'fa-solid fa-paper-plane', color: 'orange' },
-              { name: 'VSCode', icon: 'fa-solid fa-terminal', color: 'blue' },
-              { name: 'Figma', icon: 'fab fa-figma', color: 'purple' },
-              { name: 'Excel', icon: 'fa-solid fa-file-excel', color: 'emerald' },
-              { name: 'Word', icon: 'fa-solid fa-file-word', color: 'blue' },
-              { name: 'PowerPoint', icon: 'fa-solid fa-file-powerpoint', color: 'orange' }
-            ];
-
-            let out = '';
-
-            for (let i = 0; i < 2; i++) {
-              skills.forEach((s) => {
-                out += `
-              <div class="
-                group relative overflow-hidden
-                flex items-center gap-2
-                px-4 sm:px-5 py-2
-                rounded-2xl
-                whitespace-nowrap
-                bg-white/70 dark:bg-slate-800/70
-                border border-white/20 dark:border-slate-700/40
-                backdrop-blur-md
-                hover:-translate-y-1
-                hover:scale-105
-                transition-all duration-300
-                shadow-lg shadow-black/5
-              ">
-
-                <!-- Glow -->
-                <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-300 bg-gradient-to-r from-${s.color}-500/10 to-transparent"></div>
-
-                <!-- Icon -->
-                <div class="
-                  relative z-10
-                  w-7 h-7 sm:w-8 sm:h-8
-                  rounded-xl
-                  flex items-center justify-center
-                  bg-${s.color}-500/10
-                  border border-${s.color}-400/20
-                ">
-                  <i class="${s.icon} text-${s.color}-400 text-xs sm:text-sm"></i>
-                </div>
-
-                <!-- Text -->
-                <span class="
-                  relative z-10
-                  text-[10px] sm:text-xs
-                  font-semibold tracking-wide
-                  text-slate-700 dark:text-slate-200
-                ">
-                  ${s.name}
-                </span>
-
-              </div>
-            `;
-              });
-            }
-
-            document.write(out);
-          </script>
-
-        </div>
-
+        <div id="skill-marquee-track" class="mq-track flex items-center gap-3 sm:gap-4 w-max"></div>
       </div>
-
     </div>
-
-    <!-- ===================== STYLE ===================== -->
-    <style>
-      .mq-track {
-        animation: marquee 28s linear infinite;
-      }
-
-      .mq-track:hover {
-        animation-play-state: paused;
-      }
-
-      @keyframes marquee {
-        from {
-          transform: translateX(0);
-        }
-
-        to {
-          transform: translateX(-50%);
-        }
-      }
-
-      @media (max-width:640px) {
-        .mq-track {
-          animation-duration: 20s;
-        }
-      }
-    </style>
   </section>
 
   <!-- RESUME -->
-  <section id="resume" class="py-20 px-4 sm:px-6 relative">
+  <section id="resume" class="orbital-section py-20 px-4 sm:px-6 relative">
+    <div class="orbital-arc orbital-arc-resume" data-speed="-44" data-rot="24" aria-hidden="true"></div>
     <div class="max-w-3xl mx-auto">
       <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-center mb-2 text-slate-800 dark:text-white"
         data-aos="fade-up">
@@ -1628,8 +872,9 @@
   </section>
 
   <!-- SKILLS -->
-  <section id="skills" class="py-20 sm:py-24 px-4 sm:px-6">
-    <div class="max-w-5xl mx-auto skills-shell p-5 sm:p-8 lg:p-10">
+  <section id="skills" class="orbital-section py-20 sm:py-24 px-4 sm:px-6">
+    <div class="orbital-arc orbital-arc-skills" data-speed="34" data-rot="-12" aria-hidden="true"></div>
+    <div class="max-w-5xl mx-auto skills-shell orbital-drift p-5 sm:p-8 lg:p-10" data-drift="12">
       <header class="grid gap-5 sm:grid-cols-[1fr_auto] sm:items-end" data-aos="fade-up">
         <div>
           <p class="skill-label text-indigo-500 mb-3">Keahlian</p>
@@ -1749,167 +994,367 @@
   </section>
 
   <!-- PORTFOLIO -->
-  <section id="portfolio" class="py-20 sm:py-24 px-4 sm:px-6">
-    <div class="max-w-6xl mx-auto portfolio-shell p-5 sm:p-8 lg:p-10">
-      <header class="grid gap-6 sm:grid-cols-[1fr_auto] sm:items-end mb-8 sm:mb-10" data-aos="fade-up">
+  <section id="portfolio" class="orbital-section py-20 sm:py-24 px-4 sm:px-6">
+    <div class="orbital-arc orbital-arc-portfolio" data-speed="-40" data-rot="15" aria-hidden="true"></div>
+    <div class="max-w-6xl mx-auto portfolio-shell orbital-drift p-5 sm:p-8 lg:p-10" data-drift="10">
+      <header class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-7" data-aos="fade-up">
         <div>
+          <p class="skill-label text-indigo-500 mb-3">04 — Planetary Systems</p>
           <h2 class="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-slate-800 dark:text-white">
-            Pilihan proyek.</h2>
+            Choose a System Planet.</h2>
+          <p class="mt-2.5 max-w-xl text-sm leading-6 text-slate-500 dark:text-slate-400">
+            Select a planet to explore its system category — from ERP dashboards, LMS platforms, SPK analytics, dynamic landing pages, to POS readiness.
+          </p>
         </div>
 
+        <button type="button" class="sector-tab shrink-0 self-start sm:self-end" data-sector="all" role="tab"
+          aria-selected="false" id="planet-show-all">
+          <i class="fa-solid fa-layer-group text-[10px]"></i>
+          All Systems <span class="sector-count">6</span>
+        </button>
       </header>
-      <div class="portfolio-rule mb-7 sm:mb-8"></div>
 
-      <div class="grid md:grid-cols-6 gap-5 sm:gap-6">
-        <article class="project-card md:col-span-6" data-aos="fade-up">
-          <div class="grid md:grid-cols-[1.45fr_1fr] min-h-[360px]">
-            <div class="project-visual h-56 md:h-full bg-indigo-100 dark:bg-indigo-950/40"><img
-                src="./img/neuralitika.png" alt="Tampilan platform pembelajaran Neuralitika LMS" loading="lazy"
-                onerror="this.style.display='none'"></div>
-            <div class="p-6 sm:p-8 flex flex-col justify-between">
+      <!-- INTERACTIVE 3D PLANETARY SYSTEM SELECTOR -->
+      <div class="planet-selector-stage mb-8" data-aos="fade-up" data-aos-delay="50">
+        <div class="planet-selector-orbit-bg" aria-hidden="true"></div>
+
+        <div class="planet-selector-row" role="tablist" aria-label="Pilih planet kategori proyek">
+          <!-- Planet 1: ERP -->
+          <button type="button" class="sys-planet-btn is-selected" data-sector="erp" role="tab" aria-selected="true"
+            style="--p-c1:#67e8f9;--p-c2:#0284c7;--p-c3:#0c1e3e;--p-glow:rgba(6,182,212,.55);--p-ring:rgba(103,232,249,.6)">
+            <span class="sys-planet-orb-wrap" aria-hidden="true">
+              <span class="sys-planet-pulse"></span>
+              <span class="sys-planet-ring"></span>
+              <span class="sys-planet-orb sys-orb-erp"></span>
+            </span>
+            <span class="sys-planet-code">ERP · 01</span>
+            <span class="sys-planet-name">ERP &amp; Ops</span>
+            <span class="sys-planet-meta">1 Project</span>
+          </button>
+
+          <!-- Planet 2: LMS & Web -->
+          <button type="button" class="sys-planet-btn" data-sector="lms" role="tab" aria-selected="false"
+            style="--p-c1:#c7d2fe;--p-c2:#6366f1;--p-c3:#1e1b4b;--p-glow:rgba(99,102,241,.58);--p-ring:rgba(165,180,252,.55)">
+            <span class="sys-planet-orb-wrap" aria-hidden="true">
+              <span class="sys-planet-pulse"></span>
+              <span class="sys-planet-moon"></span>
+              <span class="sys-planet-orb sys-orb-lms"></span>
+            </span>
+            <span class="sys-planet-code">LMS · 02</span>
+            <span class="sys-planet-name">LMS &amp; Web</span>
+            <span class="sys-planet-meta">2 Projects</span>
+          </button>
+
+          <!-- Planet 3: SPK -->
+          <button type="button" class="sys-planet-btn" data-sector="spk" role="tab" aria-selected="false"
+            style="--p-c1:#a7f3d0;--p-c2:#059669;--p-c3:#062825;--p-glow:rgba(16,185,129,.55);--p-ring:rgba(110,231,183,.55)">
+            <span class="sys-planet-orb-wrap" aria-hidden="true">
+              <span class="sys-planet-pulse"></span>
+              <span class="sys-planet-orb sys-orb-spk"></span>
+            </span>
+            <span class="sys-planet-code">SPK · 03</span>
+            <span class="sys-planet-name">SPK / DSS</span>
+            <span class="sys-planet-meta">1 Project</span>
+          </button>
+
+          <!-- Planet 4: Landing & Client -->
+          <button type="button" class="sys-planet-btn" data-sector="landing" role="tab" aria-selected="false"
+            style="--p-c1:#f5d0fe;--p-c2:#8b5cf6;--p-c3:#2e1065;--p-glow:rgba(139,92,246,.56);--p-ring:rgba(216,180,254,.55)">
+            <span class="sys-planet-orb-wrap" aria-hidden="true">
+              <span class="sys-planet-pulse"></span>
+              <span class="sys-planet-moon sys-moon-alt"></span>
+              <span class="sys-planet-orb sys-orb-landing"></span>
+            </span>
+            <span class="sys-planet-code">WEB · 04</span>
+            <span class="sys-planet-name">Landing &amp; CMS</span>
+            <span class="sys-planet-meta">2 Projects</span>
+          </button>
+
+          <!-- Planet 5: POS -->
+          <button type="button" class="sys-planet-btn" data-sector="pos" role="tab" aria-selected="false"
+            style="--p-c1:#fde68a;--p-c2:#d97706;--p-c3:#3b1a07;--p-glow:rgba(245,158,11,.52);--p-ring:rgba(253,224,71,.58)">
+            <span class="sys-planet-orb-wrap" aria-hidden="true">
+              <span class="sys-planet-pulse"></span>
+              <span class="sys-planet-ring sys-ring-pos"></span>
+              <span class="sys-planet-orb sys-orb-pos"></span>
+            </span>
+            <span class="sys-planet-code">POS · 05</span>
+            <span class="sys-planet-name">POS &amp; Kasir</span>
+            <span class="sys-planet-meta">Ready Slot</span>
+          </button>
+        </div>
+
+        <!-- Subtle Orbit Navigator Readout -->
+        <div class="planet-nav-readout">
+          <button type="button" class="planet-step-btn" id="planet-prev" aria-label="Previous planet">
+            <i class="fa-solid fa-chevron-left text-[10px]"></i>
+          </button>
+          <p id="planet-active-readout" class="planet-readout-text">
+            <span>Planet 01 / 05</span> — ERP &amp; Dashboard Operasional
+          </p>
+          <button type="button" class="planet-step-btn" id="planet-next" aria-label="Next planet">
+            <i class="fa-solid fa-chevron-right text-[10px]"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="portfolio-rule mb-8"></div>
+
+      <div class="space-y-11" id="portfolio-sectors">
+        <!-- SEKTOR 01: ERP & OPERASIONAL -->
+        <div class="sector-group" data-sector-group="erp"
+          style="--sector-color:#06b6d4;--sector-grad:linear-gradient(135deg,#06b6d4,#3b82f6)" data-aos="fade-up">
+          <div class="sector-header">
+            <div class="sector-title-wrap">
+              <span class="sector-planet-dot" aria-hidden="true"></span>
               <div>
-                <div class="flex items-center justify-between gap-4 mb-7"><span
-                    class="project-number text-[10px] text-slate-400">01 / 06</span><span
-                    class="project-tag text-sky-600 dark:text-sky-300">Frontend development</span></div>
-                <h3 class="font-display text-2xl font-bold text-slate-800 dark:text-white">Neuralitika LMS</h3>
-                <p class="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">Pengembangan tampilan platform
-                  belajar Data & AI: dashboard, alur roadmap, dan komponen antarmuka modular yang mudah digunakan.</p>
-              </div>
-              <div class="mt-7 flex items-center justify-between gap-4">
-                <div class="flex flex-wrap gap-2"><span
-                    class="project-tag text-sky-600 dark:text-sky-300">React</span><span
-                    class="project-tag text-sky-600 dark:text-sky-300">Tailwind</span></div><span class="project-link"
-                  aria-label="Neuralitika LMS"><i class="fa-solid fa-arrow-up-right text-xs"></i></span>
+                <p class="sector-code">Sektor 01 · Orbit Operasional</p>
+                <h3 class="sector-name">ERP &amp; Dashboard Operasional</h3>
               </div>
             </div>
+            <div class="sector-line hidden sm:block"></div>
+            <span class="sector-meta">1 Proyek</span>
           </div>
-        </article>
 
-        <article class="project-card md:col-span-3" data-aos="fade-up" data-aos-delay="80">
-          <div class="project-visual h-52 sm:h-60 bg-violet-100 dark:bg-violet-950/40"><img src="./img/Frame 2.png"
-              alt="Tampilan website pendaftaran beasiswa" loading="lazy" onerror="this.style.display='none'"></div>
-          <div class="p-6 flex flex-col flex-1">
-            <div class="flex justify-between gap-4"><span class="project-number text-[10px] text-slate-400">02 /
-                06</span><span class="project-tag text-violet-600 dark:text-violet-300">Web application</span></div>
-            <h3 class="font-display text-xl font-bold mt-6 text-slate-800 dark:text-white">Pendaftaran Beasiswa</h3>
-            <p class="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300 flex-1">Sistem untuk mengelola proses
-              pendaftaran dan seleksi beasiswa, lengkap dengan autentikasi serta operasi data.</p>
-            <div class="mt-6 flex justify-between items-center">
-              <div class="flex gap-2"><span class="project-tag text-violet-600 dark:text-violet-300">PHP</span><span
-                  class="project-tag text-violet-600 dark:text-violet-300">MySQL</span></div><span class="project-link"
-                aria-label="Pendaftaran Beasiswa"><i class="fa-solid fa-arrow-up-right text-xs"></i></span>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-card md:col-span-3" data-aos="fade-up" data-aos-delay="150">
-          <div class="project-visual h-52 sm:h-60 bg-emerald-100 dark:bg-emerald-950/40"><img
-              src="./img/sistem rekomendasi sepeda listrik.png" alt="Tampilan sistem rekomendasi sepeda listrik"
-              loading="lazy" onerror="this.style.display='none'"></div>
-          <div class="p-6 flex flex-col flex-1">
-            <div class="flex justify-between gap-4"><span class="project-number text-[10px] text-slate-400">03 /
-                06</span><span class="project-tag text-emerald-600 dark:text-emerald-300">Decision support</span></div>
-            <h3 class="font-display text-xl font-bold mt-6 text-slate-800 dark:text-white">Rekomendasi Sepeda Listrik
-            </h3>
-            <p class="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300 flex-1">Sistem pendukung keputusan yang
-              mengolah kriteria dan preferensi pengguna untuk memberi rekomendasi yang relevan.</p>
-            <div class="mt-6 flex justify-between items-center">
-              <div class="flex gap-2"><span
-                  class="project-tag text-emerald-600 dark:text-emerald-300">Laravel</span><span
-                  class="project-tag text-emerald-600 dark:text-emerald-300">MySQL</span></div><span
-                class="project-link" aria-label="Sistem Rekomendasi Sepeda Listrik"><i
-                  class="fa-solid fa-arrow-up-right text-xs"></i></span>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-card md:col-span-2" data-aos="fade-up" data-aos-delay="220">
-          <div class="flex flex-col min-h-[440px]">
-            <div class="project-visual h-44 bg-blue-100 dark:bg-blue-950/40"><img src="./img/porto1.png"
-                alt="Tampilan website biografi" loading="lazy" onerror="this.style.display='none'"></div>
-            <div class="p-5 sm:p-6 flex flex-col flex-1">
-              <div>
-                <div class="flex items-center justify-between gap-4 mb-7"><span
-                    class="project-number text-[10px] text-slate-400">04 / 06</span><span
-                    class="project-tag text-indigo-600 dark:text-indigo-300">Personal website</span></div>
-                <h3 class="font-display text-2xl font-bold text-slate-800 dark:text-white">Website Biografi</h3>
-                <p class="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">Website statis responsif untuk
-                  menceritakan profil dan perjalanan karier melalui pengalaman browsing yang ringkas dan interaktif.</p>
-              </div>
-              <div class="mt-auto pt-6 flex items-center justify-between gap-4">
-                <div class="flex gap-2"><span class="project-tag text-indigo-600 dark:text-indigo-300">HTML</span><span
-                    class="project-tag text-indigo-600 dark:text-indigo-300">CSS</span><span
-                    class="project-tag text-indigo-600 dark:text-indigo-300">JavaScript</span></div><span
-                  class="project-link" aria-label="Website Biografi"><i
-                    class="fa-solid fa-arrow-up-right text-xs"></i></span>
-              </div>
-            </div>
-          </div>
-        </article>
-        <article class="project-card md:col-span-2" data-aos="fade-up" data-aos-delay="300">
-          <div class="flex flex-col min-h-[440px]">
-            <div class="project-visual h-44 bg-cyan-100 dark:bg-cyan-950/40">
-              <img src="./img/visiadmin.png" alt="Dashboard administrasi Visidea Studio" loading="lazy"
-                onerror="this.style.display='none'">
-            </div>
-            <div class="p-5 sm:p-6 flex flex-col flex-1">
-              <div>
-                <div class="flex items-center justify-between gap-4 mb-7">
-                  <span class="project-number text-[10px] text-slate-400">05 / 06</span>
-                  <span class="project-tag text-cyan-600 dark:text-cyan-300">Admin dashboard</span>
+          <div class="grid md:grid-cols-1 gap-5">
+            <article class="project-card">
+              <div class="grid md:grid-cols-[1.35fr_1fr] min-h-[310px]">
+                <div class="project-visual h-56 md:h-full bg-cyan-100 dark:bg-cyan-950/40">
+                  <img src="./img/visiadmin.png" alt="Dashboard administrasi Visidea Studio" loading="lazy"
+                    onerror="this.style.display='none'">
                 </div>
-                <h3 class="font-display text-2xl font-bold text-slate-800 dark:text-white">Visidea Studio</h3>
-                <p class="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">Membangun frontend dashboard
-                  operasional Visidea Studio menggunakan <strong>React</strong> dengan <strong>Tailwind CSS</strong>
-                  untuk antarmuka yang responsif dan konsisten. Mengintegrasikan <strong>REST API</strong> dari backend
-                  untuk menampilkan data pesanan, transaksi, pelanggan, serta event secara terpusat.</p>
-              </div>
-              <div class="mt-auto pt-6 flex items-center justify-between gap-4">
-                <div class="flex flex-wrap gap-2">
-                  <span class="project-tag text-cyan-600 dark:text-cyan-300">React</span>
-                  <span class="project-tag text-cyan-600 dark:text-cyan-300">Tailwind CSS</span>
-                  <span class="project-tag text-cyan-600 dark:text-cyan-300">REST API</span>
+                <div class="p-6 sm:p-8 flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between gap-4 mb-6">
+                      <span class="project-number text-[10px] text-slate-400">ERP · 01</span>
+                      <span class="project-tag text-cyan-600 dark:text-cyan-300">ERP / Admin Dashboard</span>
+                    </div>
+                    <h4 class="font-display text-2xl font-bold text-slate-800 dark:text-white">Visidea Studio</h4>
+                    <p class="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">Membangun frontend dashboard
+                      operasional Visidea Studio menggunakan <strong>React</strong> dengan <strong>Tailwind CSS</strong>
+                      untuk antarmuka yang responsif dan konsisten. Mengintegrasikan <strong>REST API</strong> dari
+                      backend
+                      untuk menampilkan data pesanan, transaksi, pelanggan, serta event secara terpusat.</p>
+                  </div>
+                  <div class="mt-7 flex flex-wrap gap-2">
+                    <span class="project-tag text-cyan-600 dark:text-cyan-300">React</span>
+                    <span class="project-tag text-cyan-600 dark:text-cyan-300">Tailwind CSS</span>
+                    <span class="project-tag text-cyan-600 dark:text-cyan-300">REST API</span>
+                  </div>
                 </div>
-                <span class="project-link" aria-label="Dashboard Visidea Studio"><i
-                    class="fa-solid fa-arrow-up-right text-xs"></i></span>
               </div>
-            </div>
+            </article>
           </div>
-        </article>
+        </div>
 
-        <article class="project-card md:col-span-2" data-aos="fade-up" data-aos-delay="380">
-          <div class="flex flex-col min-h-[440px]">
-            <div class="project-visual h-44 bg-teal-100 dark:bg-teal-950/40">
-              <img src="./img/landingvisi.png" alt="Tampilan layanan Visidea Studio" loading="lazy"
-                onerror="this.style.display='none'">
-            </div>
-            <div class="p-5 sm:p-6 flex flex-col flex-1">
+        <!-- SEKTOR 02: LMS & SISTEM WEB -->
+        <div class="sector-group" data-sector-group="lms"
+          style="--sector-color:#6366f1;--sector-grad:linear-gradient(135deg,#6366f1,#8b5cf6)" data-aos="fade-up"
+          data-aos-delay="60">
+          <div class="sector-header">
+            <div class="sector-title-wrap">
+              <span class="sector-planet-dot" aria-hidden="true"></span>
               <div>
-                <div class="flex items-center justify-between gap-4 mb-7">
-                  <span class="project-number text-[10px] text-slate-400">06 / 06</span>
-                  <span class="project-tag text-teal-600 dark:text-teal-300">Dynamic landing page</span>
+                <p class="sector-code">Sektor 02 · Orbit Platform</p>
+                <h3 class="sector-name">LMS &amp; Sistem Informasi Web</h3>
+              </div>
+            </div>
+            <div class="sector-line hidden sm:block"></div>
+            <span class="sector-meta">2 Proyek</span>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-5 sm:gap-6">
+            <article class="project-card">
+              <div class="project-visual h-52 sm:h-60 bg-indigo-100 dark:bg-indigo-950/40">
+                <img src="./img/neuralitika.png" alt="Tampilan platform pembelajaran Neuralitika LMS" loading="lazy"
+                  onerror="this.style.display='none'">
+              </div>
+              <div class="p-6 flex flex-col flex-1">
+                <div class="flex items-center justify-between gap-4">
+                  <span class="project-number text-[10px] text-slate-400">LMS · 02</span>
+                  <span class="project-tag text-sky-600 dark:text-sky-300">Learning Platform</span>
                 </div>
-                <h3 class="font-display text-2xl font-bold text-slate-800 dark:text-white">Landing Page Dinamis Visidea
-                </h3>
-                <p class="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">Mengembangkan landing page dan
+                <h4 class="font-display text-xl font-bold mt-5 text-slate-800 dark:text-white">Neuralitika LMS</h4>
+                <p class="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300 flex-1">Pengembangan tampilan
+                  platform
+                  belajar Data &amp; AI: dashboard, alur roadmap, dan komponen antarmuka modular yang mudah digunakan.
+                </p>
+                <div class="mt-6 flex flex-wrap gap-2">
+                  <span class="project-tag text-sky-600 dark:text-sky-300">React</span>
+                  <span class="project-tag text-sky-600 dark:text-sky-300">Tailwind</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <div class="project-visual h-52 sm:h-60 bg-violet-100 dark:bg-violet-950/40">
+                <img src="./img/Frame 2.png" alt="Tampilan website pendaftaran beasiswa" loading="lazy"
+                  onerror="this.style.display='none'">
+              </div>
+              <div class="p-6 flex flex-col flex-1">
+                <div class="flex items-center justify-between gap-4">
+                  <span class="project-number text-[10px] text-slate-400">WEB · 03</span>
+                  <span class="project-tag text-violet-600 dark:text-violet-300">Web Application</span>
+                </div>
+                <h4 class="font-display text-xl font-bold mt-5 text-slate-800 dark:text-white">Pendaftaran Beasiswa</h4>
+                <p class="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300 flex-1">Sistem untuk mengelola
+                  proses
+                  pendaftaran dan seleksi beasiswa, lengkap dengan autentikasi serta operasi data.</p>
+                <div class="mt-6 flex flex-wrap gap-2">
+                  <span class="project-tag text-violet-600 dark:text-violet-300">PHP</span>
+                  <span class="project-tag text-violet-600 dark:text-violet-300">MySQL</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- SEKTOR 03: SPK & DECISION SUPPORT -->
+        <div class="sector-group" data-sector-group="spk"
+          style="--sector-color:#10b981;--sector-grad:linear-gradient(135deg,#10b981,#06b6d4)" data-aos="fade-up"
+          data-aos-delay="100">
+          <div class="sector-header">
+            <div class="sector-title-wrap">
+              <span class="sector-planet-dot" aria-hidden="true"></span>
+              <div>
+                <p class="sector-code">Sektor 03 · Orbit Analitik</p>
+                <h3 class="sector-name">SPK &amp; Decision Support</h3>
+              </div>
+            </div>
+            <div class="sector-line hidden sm:block"></div>
+            <span class="sector-meta">1 Proyek</span>
+          </div>
+
+          <div class="grid md:grid-cols-1 gap-5">
+            <article class="project-card">
+              <div class="grid md:grid-cols-[1.25fr_1fr] min-h-[270px]">
+                <div class="project-visual h-52 md:h-full bg-emerald-100 dark:bg-emerald-950/40">
+                  <img src="./img/sistem rekomendasi sepeda listrik.png"
+                    alt="Tampilan sistem rekomendasi sepeda listrik" loading="lazy" onerror="this.style.display='none'">
+                </div>
+                <div class="p-6 sm:p-8 flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between gap-4 mb-6">
+                      <span class="project-number text-[10px] text-slate-400">SPK · 04</span>
+                      <span class="project-tag text-emerald-600 dark:text-emerald-300">Decision Support</span>
+                    </div>
+                    <h4 class="font-display text-2xl font-bold text-slate-800 dark:text-white">Rekomendasi Sepeda
+                      Listrik</h4>
+                    <p class="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">Sistem pendukung keputusan yang
+                      mengolah kriteria dan preferensi pengguna untuk memberi rekomendasi yang relevan.</p>
+                  </div>
+                  <div class="mt-6 flex flex-wrap gap-2">
+                    <span class="project-tag text-emerald-600 dark:text-emerald-300">Laravel</span>
+                    <span class="project-tag text-emerald-600 dark:text-emerald-300">MySQL</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- SEKTOR 04: LANDING PAGE & CLIENT AREA -->
+        <div class="sector-group" data-sector-group="landing"
+          style="--sector-color:#8b5cf6;--sector-grad:linear-gradient(135deg,#8b5cf6,#ec4899)" data-aos="fade-up"
+          data-aos-delay="120">
+          <div class="sector-header">
+            <div class="sector-title-wrap">
+              <span class="sector-planet-dot" aria-hidden="true"></span>
+              <div>
+                <p class="sector-code">Sektor 04 · Orbit Publik</p>
+                <h3 class="sector-name">Landing Page &amp; Client Area</h3>
+              </div>
+            </div>
+            <div class="sector-line hidden sm:block"></div>
+            <span class="sector-meta">2 Proyek</span>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-5 sm:gap-6">
+            <article class="project-card">
+              <div class="project-visual h-52 sm:h-56 bg-teal-100 dark:bg-teal-950/40">
+                <img src="./img/landingvisi.png" alt="Tampilan layanan Visidea Studio" loading="lazy"
+                  onerror="this.style.display='none'">
+              </div>
+              <div class="p-6 flex flex-col flex-1">
+                <div class="flex items-center justify-between gap-4">
+                  <span class="project-number text-[10px] text-slate-400">CMS · 05</span>
+                  <span class="project-tag text-teal-600 dark:text-teal-300">Dynamic Landing</span>
+                </div>
+                <h4 class="font-display text-xl font-bold mt-5 text-slate-800 dark:text-white">Landing Page Dinamis
+                  Visidea</h4>
+                <p class="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300 flex-1">Mengembangkan landing page
+                  dan
                   Client Area Visidea yang dinamis untuk menyajikan layanan, katalog paket photobooth, detail event
                   aktif, equipment rental, manpower, serta partnership. Konten dan informasi layanan disusun agar mudah
                   dikelola dan tetap konsisten bagi client.</p>
-              </div>
-              <div class="mt-auto pt-6 flex items-center justify-between gap-4">
-                <div class="flex flex-wrap gap-2">
+                <div class="mt-6 flex flex-wrap gap-2">
                   <span class="project-tag text-teal-600 dark:text-teal-300">Angular</span>
                   <span class="project-tag text-teal-600 dark:text-teal-300">TypeScript</span>
                   <span class="project-tag text-teal-600 dark:text-teal-300">REST API</span>
                 </div>
-                <span class="project-link" aria-label="Landing Page Dinamis Visidea"><i
-                    class="fa-solid fa-arrow-up-right text-xs"></i></span>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <div class="project-visual h-52 sm:h-56 bg-blue-100 dark:bg-blue-950/40">
+                <img src="./img/porto1.png" alt="Tampilan website biografi" loading="lazy"
+                  onerror="this.style.display='none'">
+              </div>
+              <div class="p-6 flex flex-col flex-1">
+                <div class="flex items-center justify-between gap-4">
+                  <span class="project-number text-[10px] text-slate-400">WEB · 06</span>
+                  <span class="project-tag text-indigo-600 dark:text-indigo-300">Personal Website</span>
+                </div>
+                <h4 class="font-display text-xl font-bold mt-5 text-slate-800 dark:text-white">Website Biografi</h4>
+                <p class="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300 flex-1">Website statis responsif
+                  untuk
+                  menceritakan profil dan perjalanan karier melalui pengalaman browsing yang ringkas dan interaktif.</p>
+                <div class="mt-6 flex flex-wrap gap-2">
+                  <span class="project-tag text-indigo-600 dark:text-indigo-300">HTML</span>
+                  <span class="project-tag text-indigo-600 dark:text-indigo-300">CSS</span>
+                  <span class="project-tag text-indigo-600 dark:text-indigo-300">JavaScript</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- SEKTOR 05: POS & SISTEM TRANSAKSI (SLOT KESIAPAN / OPEN FOR BUILD) -->
+        <div class="sector-group" data-sector-group="pos"
+          style="--sector-color:#f59e0b;--sector-grad:linear-gradient(135deg,#f59e0b,#f97316)" data-aos="fade-up"
+          data-aos-delay="140">
+          <div class="sector-header">
+            <div class="sector-title-wrap">
+              <span class="sector-planet-dot" aria-hidden="true"></span>
+              <div>
+                <p class="sector-code">Sektor 05 · Orbit Transaksi</p>
+                <h3 class="sector-name">POS &amp; Sistem Kasir</h3>
               </div>
             </div>
+            <div class="sector-line hidden sm:block"></div>
+            <span class="sector-meta">Siap Dikembangkan</span>
           </div>
-        </article>
 
-
+          <div class="sector-ready-card">
+            <div class="max-w-xl">
+              <div class="flex flex-wrap items-center gap-2 mb-3">
+                <span class="project-tag text-amber-600 dark:text-amber-300">POS / Kasir</span>
+                <span class="project-tag text-orange-600 dark:text-orange-300">Inventory &amp; Laporan</span>
+              </div>
+              <h4 class="font-display text-lg font-bold text-slate-800 dark:text-white">Slot Proyek Point of Sale &amp;
+                ERP Custom</h4>
+              <p class="mt-1.5 text-sm leading-6 text-slate-600 dark:text-slate-300">
+                Terbuka untuk membangun sistem kasir (POS), manajemen stok, invoice, dan integrasi laporan keuangan
+                berbasis <strong>Laravel</strong>, <strong>React</strong>, <strong>REST API</strong>, dan
+                <strong>MySQL</strong>.
+              </p>
+            </div>
+            <a href="#contact"
+              class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-white text-sm font-semibold bg-gradient-to-r from-indigo-500 to-violet-600 shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/45 hover:-translate-y-0.5 transition-all duration-200 whitespace-nowrap shrink-0">
+              <i class="fa-solid fa-paper-plane text-xs"></i> Diskusi Proyek
+            </a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -1922,7 +1367,8 @@
           <p class="footer-person">Rifki Syaripatuloh</p>
           <p class="footer-role">Web Developer</p>
           <p class="footer-location">Tasikmalaya, Indonesia</p>
-          <a id="footer-email" href="mailto:rifkisyarif6@gmail.com" class="footer-email-address" style="font-size:13px;margin-top:12px">rifkisyarif6@gmail.com</a>
+          <a id="footer-email" href="mailto:rifkisyarif6@gmail.com" class="footer-email-address"
+            style="font-size:13px;margin-top:12px">rifkisyarif6@gmail.com</a>
         </div>
         <nav aria-label="Navigasi footer">
           <h3 class="footer-eyebrow">Jelajahi</h3>
@@ -1936,8 +1382,10 @@
         <div>
           <h3 class="footer-eyebrow">Temukan saya</h3>
           <div class="footer-external-list">
-            <a id="footer-github" href="https://github.com/rifkisyaripatuloh" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-            <a id="footer-linkedin" href="https://www.linkedin.com/in/rifki-syarip/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+            <a id="footer-github" href="https://github.com/rifkisyaripatuloh" target="_blank"
+              rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+            <a id="footer-linkedin" href="https://www.linkedin.com/in/rifki-syarip/" target="_blank"
+              rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
             <a id="footer-phone" href="tel:+6288214495021">+62 882 1449 5021 <span aria-hidden="true">↗</span></a>
           </div>
         </div>
@@ -1945,133 +1393,19 @@
 
       <div class="footer-end">
         <span>Web development / Tasikmalaya</span>
-        <a id="footer-top" href="#about">Kembali ke atas <span aria-hidden="true">↑</span></a>
+        <div class="flex items-center gap-5">
+          <a href="#home" id="footer-planet" class="nav-planet-btn">Planet 3D <span aria-hidden="true">◎</span></a>
+          <a id="footer-top" href="#about">Kembali ke atas <span aria-hidden="true">↑</span></a>
+        </div>
       </div>
     </div>
   </footer>
 
+
+  <!-- External Libraries & Separated Modules -->
   <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-  <script>
-    AOS.init({ once: true, duration: 600, offset: 50, easing: 'ease-out-cubic' });
-
-    /* ── DARK MODE ── */
-    let dark = localStorage.getItem('theme') === 'dark';
-    function applyDark(d) {
-      dark = d;
-      document.documentElement.classList.toggle('dark', d);
-      const t = document.getElementById('togThumb');
-      if (t) { t.textContent = d ? '🌙' : '☀️'; t.classList.toggle('on', d); }
-      const mi = document.getElementById('mob-inner');
-      if (mi) mi.style.background = d ? 'rgba(15,23,42,.95)' : 'rgba(255,255,255,.95)';
-      localStorage.setItem('theme', d ? 'dark' : 'light');
-    }
-    applyDark(dark);
-    function toggleDark() { applyDark(!dark); }
-
-    /* ── HAMBURGER ── */
-    const btn = document.getElementById('menu-btn'), mm = document.getElementById('mobile-menu');
-    let open = false;
-    function closeMenu() { open = false; btn.classList.remove('open'); mm.classList.remove('open'); }
-    btn.addEventListener('click', () => { open = !open; btn.classList.toggle('open', open); mm.classList.toggle('open', open); });
-    document.querySelectorAll('#mobile-menu a').forEach(a => a.addEventListener('click', closeMenu));
-    document.addEventListener('click', e => { if (open && !btn.contains(e.target) && !mm.contains(e.target)) closeMenu(); });
-
-    /* ── MOUSE GLOW ── */
-    const glow = document.getElementById('mglow');
-    let mx = 0, my = 0;
-    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
-    function updateGlow() {
-      const d = document.documentElement.classList.contains('dark');
-      glow.style.background = `radial-gradient(600px circle at ${mx}px ${my}px, ${d ? 'rgba(99,102,241,0.07)' : 'rgba(99,102,241,0.05)'} 0%, transparent 70%)`;
-      requestAnimationFrame(updateGlow);
-    }
-    updateGlow();
-
-    /* ── SCROLL COLOR SHIFT ── */
-    window.addEventListener('scroll', () => {
-      const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight);
-      const hue = Math.round(220 + pct * 60); // shift from indigo to violet hue range
-      document.body.style.setProperty('--scroll-hue', hue);
-      // Timeline progress
-      const prog = document.querySelector('.tl-progress'), sec = document.querySelector('#resume');
-      if (prog && sec) {
-        const r = sec.getBoundingClientRect(), wh = window.innerHeight;
-        prog.style.height = Math.max(0, Math.min(1, (wh - r.top) / (r.height + wh))) * 100 + '%';
-      }
-    }, { passive: true });
-
-    /* ── ACTIVE NAV ── */
-    const secs = document.querySelectorAll('section[id]'), links = document.querySelectorAll('.nav-link');
-    window.addEventListener('scroll', () => {
-      let cur = '';
-      secs.forEach(s => { if (window.scrollY >= s.offsetTop - 100) cur = s.id; });
-      links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
-    }, { passive: true });
-
-    /* ── BARCODE ── */
-    (() => {
-      const bc = document.getElementById('bc');
-      if (!bc) return;
-      [3, 1, 2, 1, 4, 1, 2, 3, 1, 2, 1, 3, 2, 1, 3, 1, 2, 4, 1].forEach(w => {
-        const b = document.createElement('div');
-        b.style.cssText = `width:${w}px;height:100%;background:rgba(255,255,255,.5);border-radius:1px;`;
-        bc.appendChild(b);
-      });
-    })();
-
-
-    /* ── SKILL CARD 3D TILT ── */
-    (() => {
-      const canTilt = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-      if (!canTilt) return;
-
-      document.querySelectorAll('.skill-card').forEach(card => {
-        const inner = card.querySelector('.gb-inner');
-        if (!inner) return;
-
-        card.style.transformStyle = 'preserve-3d';
-        card.style.transition = 'transform .18s ease-out';
-
-        card.addEventListener('pointermove', event => {
-          const rect = card.getBoundingClientRect();
-          const x = (event.clientX - rect.left) / rect.width;
-          const y = (event.clientY - rect.top) / rect.height;
-          const rotateY = (x - .5) * 9;
-          const rotateX = (.5 - y) * 9;
-
-          card.style.transform = `perspective(850px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
-          inner.style.backgroundImage = `radial-gradient(circle at ${x * 100}% ${y * 100}%, rgba(255,255,255,.48), transparent 42%)`;
-        });
-
-        card.addEventListener('pointerleave', () => {
-          card.style.transform = 'perspective(850px) rotateX(0) rotateY(0) translateY(0)';
-          inner.style.backgroundImage = '';
-        });
-      });
-    })();
-
-    (() => {
-      const card = document.getElementById('idCard'), sheen = document.getElementById('cardSheen'), shadow = document.getElementById('groundShadow');
-      if (!card) return;
-      const scene = card.closest('.id-scene') || card.parentElement;
-      let tx = -4, ty = 0, cx = -4, cy = 0, hv = false, ti = 0;
-      scene.addEventListener('mouseenter', () => hv = true);
-      scene.addEventListener('mouseleave', () => { hv = false; tx = -4; ty = 0; });
-      scene.addEventListener('mousemove', e => {
-        const r = card.getBoundingClientRect();
-        tx = -4 + ((e.clientY - r.top - r.height / 2) / (r.height / 2)) * -12;
-        ty = ((e.clientX - r.left - r.width / 2) / (r.width / 2)) * 12;
-      });
-      (function loop() {
-        if (!hv) { ti += .011; tx = -4 + Math.sin(ti * .55) * 2; ty = Math.sin(ti) * 2.5; }
-        cx += (tx - cx) * .08; cy += (ty - cy) * .08;
-        card.style.transform = `perspective(900px) translateY(${hv ? -10 : 0}px) rotateX(${cx}deg) rotateY(${cy}deg)`;
-        if (sheen) { const sx = 50 + cy * 2.5, sy = 50 - cx * 2; sheen.style.background = `radial-gradient(ellipse at ${sx}% ${sy}%,rgba(255,255,255,.08) 0%,transparent 65%)`; }
-        if (shadow) { shadow.style.opacity = hv ? .35 : .18; shadow.style.transform = `scaleX(${hv ? 1.3 : 1})`; }
-        requestAnimationFrame(loop);
-      })();
-    })();
-  </script>
+  <script src="js/main.js"></script>
+  <script type="module" src="js/planet.js" onerror="window.__finishLoader && window.__finishLoader()"></script>
 </body>
 
 </html>
