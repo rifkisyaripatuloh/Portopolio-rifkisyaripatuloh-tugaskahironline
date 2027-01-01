@@ -21,7 +21,8 @@ const PLANETS = [
     hasMoon: false,
     seed: 101,
     projects: [
-      { id: 'erp-01', code: 'ERP · 01', title: 'Visidea Studio', lat: 12, lon: 22 }
+      { id: 'erp-01', code: 'ERP · 01', title: 'NEXORA ERP', lat: 18, lon: -18 },
+      { id: 'erp-02', code: 'ERP · 02', title: 'Visidea Studio', lat: -14, lon: 24 }
     ]
   },
   {

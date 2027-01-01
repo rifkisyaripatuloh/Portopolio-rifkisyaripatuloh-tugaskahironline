@@ -1009,7 +1009,7 @@
         <button type="button" class="sector-tab shrink-0 self-start sm:self-end" data-sector="all" role="tab"
           aria-selected="false" id="planet-show-all">
           <i class="fa-solid fa-layer-group text-[10px]"></i>
-          All Systems <span class="sector-count">6</span>
+          All Systems <span class="sector-count">7</span>
         </button>
       </header>
 
@@ -1041,7 +1041,7 @@
               <span id="pp-active-code" class="pp-code">PLANET 01 / 05</span>
               <h3 id="pp-active-title" class="pp-title">ERP &amp; Dashboard Operasional</h3>
               <div class="flex flex-wrap items-center gap-2 mt-1.5">
-                <span id="pp-active-sub" class="pp-sub">1 item di dalam planet ini</span>
+                <span id="pp-active-sub" class="pp-sub">2 item di dalam planet ini</span>
                 <div id="pp-project-chips" class="flex flex-wrap gap-1.5"></div>
               </div>
             </div>
@@ -1089,10 +1089,51 @@
                 </div>
               </div>
               <div class="sector-line hidden sm:block"></div>
-              <span class="sector-meta">1 Proyek</span>
+              <span class="sector-meta">2 Proyek</span>
             </div>
 
-            <div class="grid md:grid-cols-1 gap-5">
+            <div class="grid md:grid-cols-1 gap-6">
+              <!-- NEXORA ERP (Featured Live App) -->
+              <article class="project-card">
+                <div class="grid md:grid-cols-[1.35fr_1fr] min-h-[320px]">
+                  <a href="https://nexora-erp-fe.vercel.app/dashboard" target="_blank" rel="noopener noreferrer"
+                    class="project-visual project-visual-erp h-60 md:h-full bg-slate-900" aria-label="Buka live app NEXORA ERP">
+                    <img src="./img/nexora-erp.png" alt="Tampilan awal platform NEXORA ERP" loading="lazy"
+                      onerror="this.style.display='none'">
+                  </a>
+                  <div class="p-6 sm:p-8 flex flex-col justify-between">
+                    <div>
+                      <div class="flex items-center justify-between gap-4 mb-5">
+                        <span class="project-number text-[10px] text-slate-400">ERP · 01</span>
+                        <span class="project-tag text-cyan-600 dark:text-cyan-300">Fullstack ERP · Live</span>
+                      </div>
+                      <h4 class="font-display text-2xl font-bold text-slate-800 dark:text-white">NEXORA ERP</h4>
+                      <p class="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">
+                        Platform Enterprise Resource Planning terpadu berbasis <strong>React</strong>, <strong>Vite</strong>,
+                        dan <strong>REST API</strong> (Node.js, Prisma, MySQL) dengan autentikasi JWT/RBAC, multibahasa
+                        (ID/EN), serta panduan interaktif 6 langkah untuk modul Master Data, Inventory, Sales,
+                        Purchasing, Finance, HR/Payroll, dan Reports.
+                      </p>
+                    </div>
+                    <div class="mt-7 flex flex-wrap items-center justify-between gap-4">
+                      <div class="flex flex-wrap gap-2">
+                        <span class="project-tag text-cyan-600 dark:text-cyan-300">React</span>
+                        <span class="project-tag text-cyan-600 dark:text-cyan-300">Vite</span>
+                        <span class="project-tag text-cyan-600 dark:text-cyan-300">Tailwind</span>
+                        <span class="project-tag text-cyan-600 dark:text-cyan-300">REST API</span>
+                        <span class="project-tag text-cyan-600 dark:text-cyan-300">MySQL</span>
+                      </div>
+                      <a href="https://nexora-erp-fe.vercel.app/dashboard" target="_blank" rel="noopener noreferrer"
+                        class="project-live-btn">
+                        <span>Live Demo</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Visidea Studio -->
               <article class="project-card">
                 <div class="grid md:grid-cols-[1.35fr_1fr] min-h-[310px]">
                   <div class="project-visual h-56 md:h-full bg-cyan-100 dark:bg-cyan-950/40">
@@ -1102,7 +1143,7 @@
                   <div class="p-6 sm:p-8 flex flex-col justify-between">
                     <div>
                       <div class="flex items-center justify-between gap-4 mb-6">
-                        <span class="project-number text-[10px] text-slate-400">ERP · 01</span>
+                        <span class="project-number text-[10px] text-slate-400">ERP · 02</span>
                         <span class="project-tag text-cyan-600 dark:text-cyan-300">ERP / Admin Dashboard</span>
                       </div>
                       <h4 class="font-display text-2xl font-bold text-slate-800 dark:text-white">Visidea Studio</h4>
