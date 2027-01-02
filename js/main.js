@@ -10,16 +10,12 @@
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const skipLoader = document.documentElement.classList.contains('skip-loader');
 
-  /* ── ONE-TIME INITIAL LOADING SCREEN CONTROLLER ── */
-  window.__setLoaderProgress = function (pct, text) {
+  /* ── ONE-TIME INITIAL LOADING SCREEN CONTROLLER (Pure Visual) ── */
+  window.__setLoaderProgress = function (pct) {
     if (skipLoader) return;
     const clamped = Math.max(0, Math.min(100, Math.round(pct)));
     const bar = document.getElementById('loader-bar-fill');
-    const pctEl = document.getElementById('loader-pct');
-    const statusEl = document.getElementById('loader-status');
     if (bar) bar.style.width = clamped + '%';
-    if (pctEl) pctEl.textContent = clamped + '%';
-    if (statusEl && text) statusEl.textContent = text;
   };
 
   window.__finishLoader = function () {
@@ -34,10 +30,10 @@
     }
 
     loader.dataset.done = '1';
-    window.__setLoaderProgress(100, 'Siap dijelajahi');
+    window.__setLoaderProgress(100);
     setTimeout(() => {
       loader.classList.add('is-leaving');
-      setTimeout(() => { loader.classList.add('is-done'); }, 680);
+      setTimeout(() => { loader.classList.add('is-done'); }, 720);
     }, 180);
   };
 
@@ -45,7 +41,7 @@
     document.documentElement.classList.remove('loader-active');
     document.body.classList.remove('is-loading');
   } else {
-    window.__setLoaderProgress(14, 'Menginisialisasi ruang 3D...');
+    window.__setLoaderProgress(18);
     // Quick failsafe so user is never scroll-locked if CDN/file:// blocks module
     setTimeout(() => window.__finishLoader(), 3200);
     // Also immediately dismiss loader if module script fails (e.g. file:// CORS)
@@ -601,46 +597,261 @@
     });
   });
 
-  /* ── 3D HOLOGRAPHIC LANYARD & ID CARD PHYSICS ── */
+  /* ── REALISTIC 3D SPRING-PENDULUM LANYARD & 2-SIDED ID CARD PHYSICS ── */
   const idCard = document.getElementById('idCard');
   const idLanyard = document.getElementById('idLanyard');
+  const strapL = document.getElementById('lanyard-left');
+  const strapLS = document.getElementById('lanyard-left-sheen');
+  const strapLSt = document.getElementById('lanyard-left-stitch');
+  const strapR = document.getElementById('lanyard-right');
+  const strapRS = document.getElementById('lanyard-right-sheen');
+  const strapRSt = document.getElementById('lanyard-right-stitch');
+  const claspEl = document.getElementById('lanyard-clasp');
   const cardSheen = document.getElementById('cardSheen');
   const cardHolo = document.getElementById('cardHologram');
+  const cardHoloBack = document.getElementById('cardHoloBack');
   const groundShadow = document.getElementById('groundShadow');
+
   if (idCard) {
     const scene = idCard.closest('.id-scene') || idCard.parentElement;
-    let tx = -4, ty = 0, cx = -4, cy = 0, hv = false, ti = 0;
-    scene.addEventListener('mouseenter', () => { hv = true; });
-    scene.addEventListener('mouseleave', () => { hv = false; tx = -4; ty = 0; });
-    scene.addEventListener('mousemove', e => {
-      const r = idCard.getBoundingClientRect();
-      tx = -4 + ((e.clientY - r.top - r.height / 2) / (r.height / 2)) * -13;
-      ty = ((e.clientX - r.left - r.width / 2) / (r.width / 2)) * 15;
+
+    // Linear spring-pendulum position & velocity relative to rest hang point (px)
+    let x = 0, y = 0, vx = 0, vy = 0;
+    // 3D rotation angles (deg) & angular velocities
+    let rx = 0, ry = 0, rz = 0;
+    let vrx = 0, vry = 0, vrz = 0;
+    let flipTarget = 0, flipAngle = 0, flipVel = 0;
+
+    // Interaction state
+    let isHover = false;
+    let isDragging = false;
+    let dragStartX = 0, dragStartY = 0;
+    let pointerOffsetX = 0, pointerOffsetY = 0;
+    let dragDist = 0;
+    let hoverNormX = 0, hoverNormY = 0;
+    let lastScrollForCard = window.scrollY;
+    let lastFrameTime = performance.now();
+    let breezeTime = 0;
+
+    // Subtle scroll-kick impulse makes the hanging badge sway realistically while scrolling
+    window.addEventListener('scroll', () => {
+      if (prefersReduced || isDragging) return;
+      const sy = window.scrollY;
+      const delta = Math.max(-60, Math.min(60, sy - lastScrollForCard));
+      lastScrollForCard = sy;
+      vx += -delta * 0.085;
+      vy += Math.abs(delta) * 0.04;
+      vrx += delta * 0.14;
+      vry += delta * 0.08;
+    }, { passive: true });
+
+    scene.addEventListener('pointerenter', () => { isHover = true; });
+    scene.addEventListener('pointerleave', () => {
+      isHover = false;
+      hoverNormX = 0;
+      hoverNormY = 0;
     });
-    (function cardLoop() {
-      if (!hv) { ti += 0.012; tx = -3.5 + Math.sin(ti * 0.55) * 2.4; ty = Math.sin(ti) * 3.2; }
-      cx += (tx - cx) * 0.085;
-      cy += (ty - cy) * 0.085;
-      idCard.style.transform = `perspective(1050px) translateY(${hv ? -10 : Math.sin(ti * 0.8) * 3}px) rotateX(${cx}deg) rotateY(${cy}deg) rotateZ(${cy * -0.09}deg)`;
-      if (idLanyard) {
-        idLanyard.style.transform = `rotate(${(cy * -0.14).toFixed(2)}deg)`;
+
+    scene.addEventListener('pointermove', e => {
+      const r = idCard.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0) {
+        hoverNormX = Math.max(-1.2, Math.min(1.2, (e.clientX - (r.left + r.width / 2)) / (r.width / 2)));
+        hoverNormY = Math.max(-1.2, Math.min(1.2, (e.clientY - (r.top + r.height / 2)) / (r.height / 2)));
       }
-      if (cardSheen) {
-        const sx = 50 + cy * 3.0;
-        const sy = 50 - cx * 2.6;
-        cardSheen.style.background = `radial-gradient(ellipse at ${sx}% ${sy}%, rgba(255,255,255,.18) 0%, rgba(255,255,255,.04) 36%, transparent 68%)`;
+      if (!isDragging) return;
+      const dx = e.clientX - dragStartX;
+      const dy = e.clientY - dragStartY;
+      dragDist = Math.max(dragDist, Math.hypot(dx, dy));
+      // Soft elastic clamp so strap stretches realistically without breaking off-screen
+      const targetX = Math.max(-125, Math.min(125, pointerOffsetX + dx));
+      const targetY = Math.max(-55, Math.min(105, pointerOffsetY + dy));
+      vx = (targetX - x) * 18;
+      vy = (targetY - y) * 18;
+      x += (targetX - x) * 0.42;
+      y += (targetY - y) * 0.42;
+    });
+
+    const flipBtn = document.getElementById('idFlipBtn');
+    const flipBtnLabel = document.getElementById('idFlipBtnLabel');
+    let isFlipped = false;
+
+    const syncFlipState = () => {
+      idCard.classList.toggle('is-flipped', isFlipped);
+      idCard.setAttribute('aria-pressed', String(isFlipped));
+      if (flipBtn) flipBtn.setAttribute('aria-pressed', String(isFlipped));
+      if (flipBtnLabel) {
+        flipBtnLabel.textContent = isFlipped ? 'Tampilkan Depan' : 'Tampilkan Belakang';
       }
-      if (cardHolo) {
-        const ang = 115 + cy * 4.5 + cx * 2.2;
-        const pos = 50 + cy * 3.5;
-        cardHolo.style.background = `linear-gradient(${ang}deg, transparent 15%, rgba(99,102,241,.18) ${pos - 14}%, rgba(56,189,248,.22) ${pos}%, rgba(236,72,153,.16) ${pos + 14}%, transparent 85%)`;
-        cardHolo.style.opacity = hv ? '0.95' : '0.42';
+    };
+
+    const toggleFlip = (kickUp = true) => {
+      isFlipped = !isFlipped;
+      flipTarget = isFlipped ? 180 : 0;
+      if (prefersReduced) {
+        flipAngle = flipTarget;
+        flipVel = 0;
+      } else {
+        flipVel += isFlipped ? 420 : -420;
+        if (kickUp) vy -= 65;
       }
-      if (groundShadow) {
-        groundShadow.style.opacity = hv ? 0.42 : 0.22;
-        groundShadow.style.transform = `scaleX(${hv ? 1.25 : 1}) translateX(${(-cy * 1.4).toFixed(1)}px)`;
+      syncFlipState();
+    };
+
+    syncFlipState();
+
+    if (flipBtn) {
+      flipBtn.addEventListener('click', () => toggleFlip(true));
+    }
+    idCard.querySelectorAll('[data-id-flip]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        toggleFlip(true);
+      });
+    });
+
+    idCard.addEventListener('pointerdown', e => {
+      if (e.target.closest('a, button')) return;
+      if (e.button !== 0 && e.pointerType === 'mouse') return;
+      isDragging = true;
+      idCard.classList.add('is-dragging');
+      dragStartX = e.clientX;
+      dragStartY = e.clientY;
+      pointerOffsetX = x;
+      pointerOffsetY = y;
+      dragDist = 0;
+      try { idCard.setPointerCapture(e.pointerId); } catch (_) {}
+    });
+
+    const releaseCard = () => {
+      if (!isDragging) return;
+      isDragging = false;
+      idCard.classList.remove('is-dragging');
+      // Short click flips the 2-sided badge cleanly in 3D
+      if (dragDist < 7) {
+        toggleFlip(true);
       }
+    };
+    window.addEventListener('pointerup', releaseCard);
+    window.addEventListener('pointercancel', releaseCard);
+
+    // Keyboard accessibility (Enter / Space flips the badge, skip when focused on a link/button)
+    idCard.addEventListener('keydown', e => {
+      if (e.target.closest('a, button')) return;
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleFlip(true);
+      }
+    });
+
+    function updateLanyardGeometry(offsetX, offsetY, tiltDeg) {
+      if (!idLanyard || !strapL || !strapR) return;
+      // Convert px card movement cleanly into SVG viewBox coordinates (306x266)
+      const svgRect = idLanyard.getBoundingClientRect();
+      const scale = svgRect.width > 0 ? 306 / svgRect.width : 1;
+      const dx = offsetX * scale * 0.96;
+      const dy = offsetY * scale * 0.92;
+
+      const ax = 153 + dx;
+      const ay = 210 + dy;
+
+      // Natural fabric slack bows outward slightly when hanging, straightens when stretched down
+      const stretch = Math.max(0, Math.min(1, dy / 95));
+      const slackOut = (1 - stretch * 0.55);
+      const swayLag = dx * 0.36;
+
+      const dLeft = `M 84 -14 C ${78 + swayLag * 0.3} ${56 + dy * 0.16} ${56 + swayLag * 0.65 + (1 - slackOut) * 28} ${112 + dy * 0.45} ${ax - 8} ${ay - 4}`;
+      const dRight = `M 222 -14 C ${228 + swayLag * 0.3} ${56 + dy * 0.16} ${250 + swayLag * 0.65 - (1 - slackOut) * 28} ${112 + dy * 0.45} ${ax + 8} ${ay - 4}`;
+
+      strapL.setAttribute('d', dLeft);
+      if (strapLS) strapLS.setAttribute('d', dLeft);
+      if (strapLSt) strapLSt.setAttribute('d', dLeft);
+
+      strapR.setAttribute('d', dRight);
+      if (strapRS) strapRS.setAttribute('d', dRight);
+      if (strapRSt) strapRSt.setAttribute('d', dRight);
+
+      if (claspEl) {
+        const claspRot = Math.max(-28, Math.min(28, tiltDeg * 0.72 - dx * 0.16));
+        claspEl.setAttribute('transform', `translate(${ax.toFixed(1)}, ${ay.toFixed(1)}) rotate(${claspRot.toFixed(2)})`);
+      }
+    }
+
+    (function cardLoop(now) {
       requestAnimationFrame(cardLoop);
-    })();
+      const dt = Math.min((now - lastFrameTime) * 0.001, 0.04);
+      lastFrameTime = now;
+      breezeTime += dt;
+
+      if (!prefersReduced) {
+        if (!isDragging) {
+          // Ambient gentle breeze target keeps badge alive
+          const breezeX = Math.sin(breezeTime * 0.95) * 4.5 + Math.sin(breezeTime * 0.42) * 2.5;
+          const breezeY = Math.cos(breezeTime * 1.15) * 2.2;
+
+          // Linear spring-pendulum restoring force + air damping
+          const kPos = 54;
+          const dampPos = 5.4;
+          const axF = (breezeX - x) * kPos - vx * dampPos;
+          const ayF = (breezeY - y) * (kPos * 1.35) - vy * (dampPos * 1.1);
+          vx += axF * dt;
+          vy += ayF * dt;
+          x += vx * dt;
+          y += vy * dt;
+        }
+
+        // Flip spring
+        const flipAcc = (flipTarget - flipAngle) * 78 - flipVel * 9.5;
+        flipVel += flipAcc * dt;
+        flipAngle += flipVel * dt;
+
+        // 3D angular target combines hover gaze + realistic velocity inertia
+        const targetRx = isHover && !isDragging
+          ? -hoverNormY * 14 + vy * 0.08
+          : Math.sin(breezeTime * 0.65) * 2.6 + vy * 0.11;
+        const targetRy = isHover && !isDragging
+          ? hoverNormX * 18 + vx * 0.12
+          : Math.sin(breezeTime * 0.82) * 4.2 + vx * 0.14;
+        const targetRz = Math.max(-24, Math.min(24, -x * 0.16 - vx * 0.025));
+
+        vrx += ((targetRx - rx) * 65 - vrx * 8.5) * dt;
+        vry += ((targetRy - ry) * 65 - vry * 8.5) * dt;
+        vrz += ((targetRz - rz) * 72 - vrz * 8.2) * dt;
+        rx += vrx * dt;
+        ry += vry * dt;
+        rz += vrz * dt;
+      } else {
+        flipAngle = flipTarget;
+      }
+
+      // Sync SVG flexible woven straps + articulated titanium clasp
+      updateLanyardGeometry(x, y, rz);
+
+      // Apply full 3D rigid-body transform to 2-sided badge
+      const liftZ = isDragging ? 26 : (isHover ? 14 : 0);
+      const totalRy = ry + flipAngle;
+      idCard.style.transform = `perspective(1150px) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${liftZ}px) rotateX(${rx.toFixed(2)}deg) rotateY(${totalRy.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg)`;
+
+      // Dynamic moving specular light & holographic rainbow foil sheen
+      const normAngleY = (((totalRy + 180) % 360) + 360) % 360 - 180;
+      const sx = 50 + normAngleY * 0.85;
+      const sy = 50 - rx * 2.4;
+      if (cardSheen) {
+        cardSheen.style.background = `radial-gradient(ellipse at ${sx.toFixed(1)}% ${sy.toFixed(1)}%, rgba(255,255,255,.22) 0%, rgba(255,255,255,.04) 36%, transparent 68%)`;
+      }
+      const holoAng = 112 + ry * 4.2 + rx * 2.2 + x * 0.35;
+      const holoPos = 50 + ry * 2.8 + x * 0.28;
+      const holoGrad = `linear-gradient(${holoAng.toFixed(1)}deg, transparent 14%, rgba(99,102,241,.22) ${(holoPos - 14).toFixed(1)}%, rgba(56,189,248,.26) ${holoPos.toFixed(1)}%, rgba(236,72,153,.20) ${(holoPos + 14).toFixed(1)}%, transparent 86%)`;
+      const holoOp = isDragging ? '0.96' : (isHover ? '0.88' : '0.45');
+      if (cardHolo) { cardHolo.style.background = holoGrad; cardHolo.style.opacity = holoOp; }
+      if (cardHoloBack) { cardHoloBack.style.background = holoGrad; cardHoloBack.style.opacity = holoOp; }
+
+      // Projected ground shadow shifts, stretches & softens with card height & swing
+      if (groundShadow) {
+        const stretchRatio = Math.max(0.65, Math.min(1.45, 1 + y * 0.004 + (isHover || isDragging ? 0.14 : 0)));
+        const opacity = Math.max(0.12, Math.min(0.46, 0.24 - y * 0.001 + (isDragging ? 0.16 : isHover ? 0.08 : 0)));
+        groundShadow.style.opacity = opacity.toFixed(3);
+        groundShadow.style.transform = `translateX(${(x * 0.72).toFixed(1)}px) scaleX(${stretchRatio.toFixed(2)})`;
+      }
+    })(performance.now());
   }
 })();
